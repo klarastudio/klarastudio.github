@@ -1,803 +1,425 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Still Life Studio</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kept Studio · Klara Ingersoll</title>
+<meta name="claude:search" content="A wholesale catalog in cut-paper collage colours, pineapple green, teal, orange, peach and warm paper white, for Kept Studio's hand-painted stationery, calendars, notebooks, art prints, wrapping paper and tissue paper, laid out like an online wholesale marketplace. Shop owners browse boxed note sets, cards, postcards and notepads by collection, see wholesale and retail prices and minimums, add items to a cart and prepare an order request. Warm white page with deep teal type, a gingham hero photo and product tiles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italianno&family=Caudex:ital@0;1&family=Spectral:ital,wght@0,300;0,400;0,500;1,300&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
-/* Layout: one sheet of poster paper. The papercut bowl sits in the middle; each piece lifts off the paper and opens its own service page.
-   Palette from 3 Women (Millie's yellow, Pinkie's pink, the desert lavender, the pool blue, the poster's sepia script)
-   and from the Still Life book (lowercase spaced titles, each set in its piece's colour). */
-:root {
-  --board: #EFEBE5;        /* the pale grey-white of the 3 Donne poster paper */
-  --sepia: #6E4A2E;        /* deep sepia for links and buttons */
-  --title: #8B5A35;        /* the poster's tobacco-brown title lettering */
-  --credit: #2A2420;       /* the poster's black credit lettering */
-  --biro: #2F55A4;         /* the blue ballpoint of the letter on the poster */
-  --ink: #3E3128;          /* body text */
-  --millie: #E9CF6B;
-  --pinkie: #E4AFB4;
-  --sage: #B8A6C8;
-  --pool: #A9C6D3;
-  --wash: #FAF7F1;
-  /* piece colours, darkened enough to read on the board */
-  --c-flower: #A34654;
-  --c-lemon: #806212;
-  --c-bowl: #1C5F6A;
-  --rim: #2A7F92;          /* the painted blue rim of the bowl */
-  --frame: 12px;
-  --c-leaves: #2A6B4E;
-  --c-orange: #A8461A;
-  --c-peach: #94583F;
-  --c-cherry: #9E2A33;
-  --font-script: "Italianno", "Snell Roundhand", "Apple Chancery", cursive;
-  --font-book: "Caudex", "Iowan Old Style", Georgia, serif;
-  --font-body: "Spectral", "Iowan Old Style", Georgia, serif;
-  color-scheme: light;
-}
-* { box-sizing: border-box }
-html { background: var(--board) }
-body {
-  background: var(--board) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .28 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); color: var(--ink);
-  font-family: var(--font-body); font-weight: 300; font-size: 1.0625rem; line-height: 1.65;
-  padding-inline: calc(var(--frame) + 16px); padding-block: var(--frame) calc(var(--frame) + 4rem); min-height: 100%;
-}
-/* the poster's horizontal fold creases, very faint; they scroll with the sheet */
-html { position: relative }
-html::before {
-  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    linear-gradient(180deg, transparent calc(33.3% - 1px), rgba(255,255,255,.5) calc(33.3% - 1px), rgba(255,255,255,.5) 33.3%, rgba(70,60,50,.06) 33.3%, rgba(70,60,50,.06) calc(33.3% + 1px), transparent calc(33.3% + 1px)),
-    linear-gradient(180deg, transparent calc(66.6% - 1px), rgba(255,255,255,.5) calc(66.6% - 1px), rgba(255,255,255,.5) 66.6%, rgba(70,60,50,.06) 66.6%, rgba(70,60,50,.06) calc(66.6% + 1px), transparent calc(66.6% + 1px));
-}
-/* the bowl's blue rim, drawn around the whole page */
-body::after {
-  content: ""; position: fixed; z-index: 100; pointer-events: none;
-  inset: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) 0;
-  border: var(--frame) solid var(--rim);
-}
-@media (max-width: 720px) { :root { --frame: 7px } }
-main { position: relative; z-index: 1; max-width: 980px; margin-inline: auto }
-a { color: var(--sepia) }
-:focus-visible { outline: 2px dashed var(--sepia); outline-offset: 4px; border-radius: 2px }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+:root{color-scheme:light dark;--bg:light-dark(#efe8de,#1b2321);--card:light-dark(#faf6ef,#24302d);--ink:light-dark(#1f3f45,#ece5da);--soft:light-dark(#5b6b68,#b3bfbb);--line:light-dark(#e0d6c8,#3a4744);--teal:light-dark(#1e7b92,#6cc0d2);--mustard:#f0c93c;--brick:light-dark(#d9662a,#f0955c);--chip:light-dark(#f4e3d4,#2a2522);--red:#2f8f62;--apple:#f0c93c;--cobalt:#1e7b92;--orange:#e0702a;--pink:#e8a1ae;--peach:#f2c7a6;--green:#2f8f62}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 'EB Garamond',Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;font-style:normal;letter-spacing:.02em;line-height:1.05;margin:0}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{filter:none}
+.daisies{height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34'%3E%3Ccircle cx='14' cy='17' r='7' fill='%23e0702a'/%3E%3Cpath d='M38 24 L46 9 L54 24Z' fill='%23f0c93c'/%3E%3Ccircle cx='76' cy='17' r='6' fill='%23e8a1ae'/%3E%3Cpath d='M96 10 q8 2 10 12 q-9 -1 -10 -12Z' fill='%232f8f62'/%3E%3C/svg%3E") repeat-x center;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1 [style*='#f0c93c'],.logo [style*='#f0c93c']{color:#e6b422!important}
+.p h3,.p b{font-family:Marcellus,Georgia,serif}
+.board h1,.logo{text-transform:uppercase;letter-spacing:.08em!important}
+html::after{content:'';position:fixed;inset:6px;border:5px solid #1d7189;box-shadow:inset 0 0 0 2px rgba(64,150,172,.6);border-radius:3px;pointer-events:none;z-index:9999;filter:url(#rim)}
+.mode{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.mode button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.mode button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.shophead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 
-/* ——— Top bar ——— */
-.topbar {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem;
-  padding-block: 1rem; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
-}
-.topbar .home-link { text-decoration: none; color: var(--sepia); font-weight: 500 }
-.topbar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.4rem }
-.topbar nav a { text-decoration: none; color: var(--ink) }
-.topbar nav a:hover { color: var(--sepia); text-decoration: underline }
-.cta {
-  display: inline-block; text-decoration: none; font-family: var(--font-body); font-weight: 500;
-  font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--sepia) !important; padding-block: 0.2rem; border-bottom: 1px solid currentColor;
-}
-.cta:hover { color: var(--ink) !important }
-.cta.solid { background: var(--sepia); color: var(--wash) !important; padding: 0.7rem 1.1rem; border: 0; border-radius: 2px }
-.cta.solid:hover { background: var(--ink); color: var(--wash) !important }
+.sec{padding:48px 0}
+.sec h2{font-size:clamp(30px,4vw,40px);margin:0 0 10px}
+.sec .lede{max-width:46em;font-size:18px;line-height:1.6;margin:0 0 22px}
+.sec .sub{font-size:24px;margin:34px 0 14px}
+.more{margin:22px 0 0}.more a{color:var(--teal)}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--teal);color:#fff!important;text-decoration:none}
+.artgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.art{margin:0;background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.art img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.art figcaption,.work figcaption{padding:12px 16px 16px;font-size:16px;line-height:1.45}
+.art figcaption b,.work figcaption b{display:block;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:20px;margin-bottom:2px}
+.svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;align-items:start}
+.svc{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:6px 16px}
+.svc summary{display:flex;gap:14px;align-items:center;cursor:pointer;list-style:none;min-height:72px}
+.svc summary::-webkit-details-marker{display:none}
+.svc summary img{width:56px;height:56px;object-fit:contain;flex-shrink:0}
+.svc summary b{display:block;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:19px}
+.svc summary small{display:block;font-size:15px;color:var(--soft);line-height:1.35}
+.svcbody{padding:4px 0 12px;font-size:16px;line-height:1.55}
+.svcbody ul{margin:8px 0 0;padding-left:20px}
+.prompt{font-style:italic;border-left:0;background:var(--chip);border-radius:12px;padding:12px 14px}
+.prompt span{display:block;font-style:normal;font-family:Marcellus,Georgia,serif;margin-bottom:4px}
+.recent{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.work{margin:0;background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.work img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+blockquote{margin:24px 0 0;max-width:46em;font-size:18px;line-height:1.6;font-style:italic}
+blockquote cite{display:block;margin-top:8px;font-style:normal;color:var(--soft)}
+.past{display:grid;gap:18px}
+.pw{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:22px;background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;padding:0}
+.pw img{width:100%;height:100%;min-height:220px;max-height:340px;object-fit:cover;display:block}
+.pw>div{padding:18px 20px 18px 0}
+.pw h3{font-size:22px;margin:4px 0 8px}
+.pw p{margin:0 0 10px;font-size:16px;line-height:1.55}
+.pw details summary{cursor:pointer;color:var(--teal);min-height:32px}
+.pw a{color:var(--teal)}
+.pw audio{width:100%;margin-top:6px}
+.kind{font-family:Marcellus,Georgia,serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.did{color:var(--soft)}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block}
+.ue{background:var(--peach)}
+.uegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
+.uegrid img{width:100%;border-radius:18px;display:block}
+.uelist{padding-left:20px;font-size:17px;line-height:1.55}.uelist li{margin-bottom:8px}
+@media(max-width:760px){.pw{grid-template-columns:1fr}.pw>div{padding:0 18px 18px}.uegrid{grid-template-columns:1fr}.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){header .wrap{flex-wrap:nowrap;min-height:60px;gap:10px}.logo{font-size:20px!important;flex-shrink:0}nav{order:3;position:absolute;left:0;right:0;top:60px;background:var(--bg);padding:6px 20px 10px;overflow-x:auto;flex-wrap:nowrap!important;gap:14px;margin:0;border-bottom:1px solid var(--line)}nav a{white-space:nowrap;font-size:15px!important;min-height:32px;display:inline-flex;align-items:center}header{padding-bottom:44px}#openCart{margin-left:auto}}
+</style>
+</head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rim" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.006" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.02 0.6" numOctaves="2" seed="3" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.5 1.15" result="ta"/><feComposite in="d" in2="ta" operator="in"/></filter></svg>
 
-/* ——— Masthead ——— */
-.mast { text-align: center; padding-block: 1.5rem 0.25rem }
-.mast h1 {
-  font-family: var(--font-body); font-weight: 300; color: var(--rim);
-  text-transform: uppercase; letter-spacing: 0.16em; text-wrap: balance;
-  font-size: clamp(1.9rem, 5.6vw, 3.6rem); line-height: 1.15; margin: 0 0 0 0.16em;
-}
-.mast .tag { margin: 0.5rem auto 0; font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rim) }
-.mast .tag .nw { white-space: nowrap }
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--bg)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:72px;flex-wrap:wrap}
+.logo{font-family:Marcellus,Georgia,serif;font-weight:400;letter-spacing:.02em;font-size:28px;line-height:1;color:var(--teal);text-decoration:none;padding-top:6px}
+nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:16px}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.cartbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink)}
+.cartbtn b{background:var(--orange);color:#fff;border-radius:999px;padding:0 8px;font-size:14px}
+.feature{background:var(--peach);color:#1f3f45}
+.feature .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:56px;padding-bottom:64px}
+.feature img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.feature h1{font-family:Marcellus,Georgia,serif;font-style:normal;color:#e0702a;font-size:clamp(44px,5.5vw,68px);line-height:1;margin-bottom:6px}
+.feature .out{font-size:18px;color:#c4561c;margin:0 0 18px}
+.feature p{font-size:18px;max-width:30em;color:#3b4f50}
+.feature img{border:10px solid #faf6ef;box-shadow:0 14px 30px rgba(60,50,30,.18)}
+.feature .buy{background:var(--teal);color:#faf6ef}
+.buy{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--teal);color:var(--bg);text-decoration:none;font-weight:500;border:0}
+.banner{align-items:center!important;height:clamp(240px,30vw,400px);background:#f4ede3 url(img/hero-fruit.png) no-repeat right 10% center/auto 78%;display:flex;align-items:end}
+.banner h2{font-family:Marcellus,Georgia,serif;font-weight:400;font-style:normal;letter-spacing:.02em;font-size:clamp(30px,3.8vw,50px)!important;color:#2f8f62;text-shadow:none!important;font-size:clamp(30px,4.5vw,48px);padding:0 20px 28px;max-width:1240px;margin:0 auto;width:100%;text-shadow:0 2px 20px rgba(0,0,0,.35)}
 
-/* ——— The bowl ——— */
-.stage { position: relative; width: min(100%, 560px); aspect-ratio: 1.15; margin: 2.25rem auto 0 }
-.piece {
-  position: absolute; display: block; border-radius: 40%;
-  transition: transform .45s cubic-bezier(.2,.8,.2,1), filter .45s;
-  filter: drop-shadow(0 1px 0 rgba(62,49,40,.10));
-}
-.piece img { display: block; width: 100%; height: auto; pointer-events: none }
-.piece:hover, .piece:focus-visible {
-  transform: translateY(-8px) rotate(var(--tilt, -2deg)) scale(1.03);
-  filter: drop-shadow(0 14px 12px rgba(62,49,40,.22)); outline: none;
-}
-.piece .say {
-  position: absolute; left: 50%; top: 100%; transform: translate(-50%, 6px);
-  white-space: nowrap; font-family: var(--font-body); font-weight: 500; font-size: 0.72rem;
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--c, var(--sepia));
-  background: color-mix(in srgb, var(--wash) 85%, transparent); padding: 0.2rem 0.5rem; border-radius: 2px;
-  opacity: 0; transition: opacity .3s; pointer-events: none;
-}
-.piece:hover .say, .piece:focus-visible .say { opacity: 1 }
-.stage .piece:hover, .stage .piece:focus-visible { z-index: 20 }
-.piece .say { z-index: 1 }
-.p-bowl      { left: 28.30%; top: 56.25%; width: 63.45%; z-index: 1; --tilt: 0deg; --c: var(--c-bowl) }
-.p-pineapple { left: 1.75%;  top: 9.99%;  width: 40.88%; z-index: 3; --tilt: -3deg; --c: var(--c-leaves) }
-.p-flower    { left: 44.23%; top: 2.07%;  width: 23.76%; z-index: 2; --tilt: 4deg; --c: var(--c-flower) }
-.p-peach     { left: 42.63%; top: 23.40%; width: 25.12%; z-index: 4; --tilt: -2deg; --c: var(--c-peach) }
-.p-orange    { left: 66.63%; top: 21.01%; width: 30.40%; z-index: 4; --tilt: 3deg; --c: var(--c-orange) }
-.p-slice     { left: 39.42%; top: 46.40%; width: 9.84%;  z-index: 5; --tilt: -8deg; --c: var(--c-orange) }
-.p-wedge     { left: 58.30%; top: 43.10%; width: 10.72%; z-index: 5; --tilt: 9deg; --c: var(--c-lemon) }
-.p-flower .say, .p-orange .say { top: auto; bottom: 100%; transform: translate(-50%, -12px) }
-.p-bowl .say { top: 55% }
-.hint { text-align: center; margin: 1rem 0 0; font-family: var(--font-book); font-style: italic; color: var(--biro); font-size: 0.95rem }
+@media(max-width:700px){.banner{height:340px!important;background-position:center bottom 16px!important;background-size:auto 44%!important;align-items:flex-start!important}.bwrap{padding-top:28px!important}}
+.bwrap{max-width:1240px;margin:0 auto;width:100%;padding:0 20px 34px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.bwrap h2{padding:0!important;max-width:55%;margin:0 0 18px!important}
+@media(max-width:700px){.bwrap h2{max-width:100%}}
+.shopnow{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:999px;background:#e0702a;color:#fff;text-decoration:none;font-weight:500}
+@media(max-width:820px){.feature .wrap{grid-template-columns:1fr;gap:28px}}
+</style>
+<header><div class="wrap">
+<a class="logo" href="#top" aria-label="Kept Studio"><span style="color:#e0702a">K</span><span style="color:#2f8f62">e</span><span style="color:#e8a1ae">p</span><span style="color:#1e7b92">t</span> <span style="color:#f0c93c">S</span><span style="color:#e0702a">t</span><span style="color:#2f8f62">u</span><span style="color:#e8a1ae">d</span><span style="color:#1e7b92">i</span><span style="color:#f0c93c">o</span></a>
+<nav><a href="#shop">shop</a><a href="#art">art</a><a href="#design">design</a><a href="#unreal">unreal estate</a><a href="#about">about</a><a href="#contact">contact</a></nav>
+<button class="cartbtn" id="openCart" aria-label="Open order">order <b id="cartCount">0</b></button>
+</div></header>
 
-.lede { max-width: 32rem; margin: 2.75rem auto 0; text-align: center; font-size: 1.2rem; line-height: 1.6; text-wrap: pretty }
-.lede + .lede { margin-top: 1rem; font-size: 1.05rem }
-.lede em { font-style: italic; color: var(--sepia) }
-.lede-cta { text-align: center; margin-top: 2rem }
-
-/* ——— Section headings on home ——— */
-.home-h { text-align: center; margin: 4rem 0 0.25rem; font-family: var(--font-book); font-weight: 400;
-  font-size: 1.05rem; letter-spacing: 0.5em; text-transform: lowercase; color: var(--biro) }
-.home-ask { text-transform: none; letter-spacing: 0.06em; font-size: clamp(1.65rem, 4.6vw, 2.6rem); line-height: 1.5; font-style: italic; text-wrap: balance; margin-top: 4.5rem; margin-bottom: 1.5rem }
-.home-ask span { padding: 0.15em 0.55em; background: color-mix(in srgb, var(--millie) 62%, transparent); border-radius: 0.3em 0.6em 0.35em 0.7em; box-decoration-break: clone; -webkit-box-decoration-break: clone }
-.home-sub { text-align: center; margin: 0 0 1.5rem; font-size: 0.95rem }
-
-/* ——— Services list ——— */
-.menu {
-  list-style: none; padding: 0; margin: 0 auto; max-width: 52rem;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.25rem 1.75rem;
-}
-.menu a {
-  display: grid; grid-template-columns: 2.8rem 1fr; align-items: center; gap: 0.85rem;
-  padding: 0.7rem 0.25rem; text-decoration: none; color: var(--ink); height: 100%;
-  border-bottom: 1px solid color-mix(in srgb, var(--sepia) 22%, transparent);
-}
-.menu img { width: 2.8rem; height: 2.4rem; object-fit: contain }
-.menu b { display: block; font-weight: 500; font-size: 1rem; color: var(--c, var(--sepia)) }
-.menu small { display: block; font-size: 0.86rem; line-height: 1.4 }
-.menu a:hover b { text-decoration: underline }
-
-/* ——— Selected work ——— */
-.work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; align-items: start; max-width: 60rem; margin-inline: auto }
-.work figure { margin: 0; min-width: 0 }
-.work img { display: block; width: 100%; height: auto; box-shadow: 0 10px 18px -10px rgba(62,49,40,.35) }
-.work figcaption { margin-top: 0.75rem; font-size: 0.92rem; line-height: 1.45 }
-.work figcaption b { display: block; font-family: var(--font-book); font-weight: 400; font-size: 1.05rem; color: var(--sepia) }
-
-.testimonial { margin: 1rem 0 0; padding: 0.9rem 0 0 1rem; border-left: 2px solid color-mix(in srgb, var(--biro) 55%, transparent) }
-.testimonial p { margin: 0; font-family: var(--font-book); font-style: italic; font-size: 0.95rem; line-height: 1.55; color: var(--ink) }
-.testimonial footer { text-align: left; margin-top: 0.6rem; font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.5; color: var(--biro) }
-/* ——— Service pages ——— */
-.page { padding-block: 1rem }
-.back { display: inline-block; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: var(--sepia); padding-block: 0.5rem }
-.back:hover { text-decoration: underline }
-.page-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem 3.5rem; align-items: start; margin-top: 1.25rem }
-.hero-piece { position: relative; display: grid; place-items: center; padding: 1.5rem; gap: 1.5rem }
-.hero-piece::before {
-  content: ""; position: absolute; inset: 0 4% auto; height: 70%; border-radius: 48% 52% 46% 54% / 55% 45% 55% 45%;
-  background: var(--tint); opacity: .4; filter: blur(8px);
-}
-.hero-piece img { position: relative; width: var(--w, 160px); max-width: 100%; height: auto; transform: rotate(var(--tilt, -2deg)); filter: drop-shadow(0 12px 10px rgba(62,49,40,.18)) }
-.book-label { position: relative; margin: 0; font-family: var(--font-book); font-size: 1.05rem; letter-spacing: 0.5em; text-transform: lowercase; color: var(--c) }
-.prompt { position: relative; margin: 0; max-width: 19rem; font-family: var(--font-book); font-size: 1.05rem; line-height: 1.6; color: var(--c); white-space: pre-line; text-align: left }
-.copy { min-width: 0; max-width: 36rem }
-.copy h2 { font-family: var(--font-book); font-weight: 400; color: var(--ink); font-size: clamp(2rem, 4.5vw, 2.6rem); line-height: 1.15; margin: 0 0 1.25rem; text-wrap: balance }
-.copy .lead { font-size: 1.22rem; line-height: 1.55; margin: 0 0 1.25rem; text-wrap: pretty }
-.copy p { margin: 0 0 1rem }
-.copy h3 { font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; color: var(--biro); margin: 2rem 0 0.5rem }
-.svc-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.75rem; max-width: 24rem }
-.svc-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 8px 14px -9px rgba(62,49,40,.4) }
-.copy ul, .copy ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem }
-.copy li::marker { color: var(--c, var(--sepia)) }
-.page-cta { margin-top: 2.5rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem }
-.page-cta p { margin: 0; font-size: 1rem }
-.next { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--sepia) 22%, transparent); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.95rem }
-/* ——— Feature card standing in for photos ——— */
-.feature-card { display: grid; gap: 0.6rem; align-content: center; min-height: 18rem; padding: 2.25rem 2rem; text-decoration: none; color: var(--ink);
-  background: var(--card, #DDE5D3); box-shadow: 0 10px 18px -10px rgba(62,49,40,.35); transition: transform .3s }
-.feature-card:hover, .feature-card:focus-visible { transform: translateY(-3px) }
-.orla-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.75rem }
-.orla-pair img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; box-shadow: 0 8px 14px -9px rgba(62,49,40,.4) }
-.feature-card .fc-img { display: block; width: calc(100% + 4rem); max-width: none; margin: -2.25rem -2rem 0.9rem; aspect-ratio: 3 / 2; object-fit: cover }
-.fc-pub { font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--biro) }
-.fc-title { font-family: var(--font-book); font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.15; color: var(--ink); text-wrap: balance }
-.fc-sub { font-family: var(--font-book); font-style: italic; font-size: 1.1rem; color: var(--fc-accent, #4E6B45) }
-.fc-meta { font-size: 0.85rem }
-.fc-dark { --card: #2E3B2F; --fc-accent: #E8C877; color: #F3EDE0 }
-.fc-dark .fc-title, .fc-dark .fc-meta { color: #F3EDE0 }
-.fc-dark .fc-pub, .fc-dark .fc-read { color: #E8C877 }
-.fc-read { margin-top: 0.75rem; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sepia); border-bottom: 1px solid currentColor; justify-self: start }
-/* ——— Syd White home page, rebuilt so the plates move ——— */
-.syd-fig { margin: 0 0 1rem }
-.syd-fig > img { display: block; width: 100%; height: auto; box-shadow: 0 10px 18px -10px rgba(62,49,40,.35) }
-.syd-fig figcaption { margin-top: 0.5rem; font-size: 0.86rem; line-height: 1.4; font-style: italic }
-.syd-refs { margin: 0.5rem 0 0 }
-.syd-refs-h { font-size: 0.74rem !important; letter-spacing: 0.2em; text-transform: uppercase; font-style: normal !important; color: var(--biro); margin: 0 0 0.6rem }
-.syd-refs-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; align-items: start }
-.syd-refs-row figure { margin: 0; min-width: 0 }
-.syd-refs-row img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 8px 14px -9px rgba(62,49,40,.4) }
-.syd-refs-row figcaption { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.35 }
-.syd-stage { position: relative; aspect-ratio: 1600 / 784; max-width: 100%; overflow: hidden; box-shadow: 0 10px 18px -10px rgba(62,49,40,.35) }
-.syd-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
-.syd-btn { position: absolute; height: auto; transform-origin: 50% 60%;
-  filter: drop-shadow(0 2px 2px rgba(40,30,20,.25));
-  transition: transform .45s cubic-bezier(.2,.9,.25,1.3), filter .45s }
-.syd-home { position: absolute; display: block; cursor: pointer; z-index: 2 }
-.syd-home:focus-visible { outline: 2px dashed var(--rim); outline-offset: 4px }
-.syd-home:hover .syd-btn, .syd-home:focus-visible .syd-btn, .syd-btn:hover, .syd-btn:active { transform: translateY(-6%) rotate(var(--r)) scale(1.07); filter: drop-shadow(0 12px 10px rgba(40,30,20,.35)) }
-@media (prefers-reduced-motion: reduce) { .syd-btn { transition: none } .syd-btn:hover, .syd-btn:active { transform: none } }
-/* ——— Related work on service pages ——— */
-.related { list-style: none; padding: 0 !important; margin: 0.75rem 0 0; display: grid !important; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1rem !important }
-.related a { display: block; text-decoration: none; color: var(--ink) }
-.related img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 8px 14px -9px rgba(62,49,40,.4); transition: transform .3s }
-.related a:hover img, .related a:focus-visible img { transform: translateY(-3px) }
-.related b { display: block; margin-top: 0.5rem; font-family: var(--font-book); font-weight: 400; font-size: 0.98rem; line-height: 1.3; color: var(--sepia) }
-.related a:hover b { text-decoration: underline }
-.related-ph { display: grid; place-items: center; aspect-ratio: 4 / 3; padding: 0.75rem; text-align: center; font-family: var(--font-book); font-style: italic; font-size: 0.95rem; color: var(--ink); background: #DDE5D3; box-shadow: 0 8px 14px -9px rgba(62,49,40,.4) }
-.related small { display: block; font-size: 0.8rem; line-height: 1.35 }
-.next a { text-decoration: none }
-.next a:hover { text-decoration: underline }
-
-/* ——— Booking ——— */
-.book-steps { list-style: none; padding: 0 !important; margin: 1.25rem 0 0; display: grid; gap: 1rem; counter-reset: step }
-.book-steps li { display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.75rem; align-items: baseline; counter-increment: step }
-.book-steps li::before { content: counter(step); font-family: var(--font-script); font-size: 2.4rem; line-height: 0.6; color: var(--sepia) }
-.contact { margin-top: 0.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem }
-.contact code { font-family: var(--font-body); font-size: 1.1rem; font-weight: 400; user-select: all; padding: 0.35rem 0.75rem; background: color-mix(in srgb, var(--wash) 70%, transparent); border-radius: 3px; overflow-wrap: anywhere }
-.contact button { font: inherit; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; background: transparent; color: var(--sepia); border: 1px solid var(--sepia); border-radius: 2px; padding: 0.45rem 0.85rem }
-.contact button:hover { background: var(--sepia); color: var(--wash) }
-.subject { font-family: var(--font-book); font-style: italic }
-.calendly { margin: 1.75rem 0 0.35rem }
-.calendly a { font-family: var(--font-book); font-size: 1.35rem; color: var(--sepia); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 0.1rem }
-.calendly a:hover { color: var(--ink) }
-.calendly-note { margin: 0; font-size: 0.95rem }
+<style>
+.sign{background:var(--bg);padding:26px 16px 30px;display:flex;justify-content:center}
+.board{position:relative;width:min(1100px,100%);background:#faf6ef;border-radius:10px;padding:34px 120px 30px;text-align:center;box-shadow:0 8px 24px rgba(60,50,30,.15);filter:url(#rough)}
+.board::before{content:'';position:absolute;inset:12px;border:3px solid #1e7b92;border-radius:6px;box-shadow:inset 0 0 0 6px #faf6ef,inset 0 0 0 8px #e0702a}
+.board h1{font-family:Marcellus,Georgia,serif;font-style:normal;font-weight:400;font-size:clamp(52px,8vw,100px);line-height:1;letter-spacing:.02em;color:#2f8f62;text-shadow:none;margin:0}
+.board p{margin:10px 0 0;font-family:'EB Garamond',serif;font-weight:400;font-style:italic;font-size:clamp(15px,2vw,20px);color:#1e7b92;letter-spacing:.5px}
+.board img{position:absolute;top:50%;width:88px;transform:translateY(-50%)}
+.board .l{left:22px}.board .r{right:22px}
+@media(max-width:640px){.board{padding:30px 24px}.board img{display:none}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></svg>
 
 
-/* ——— Past projects ——— */
-.projects-head { max-width: 40rem; margin: 1.25rem auto 0; text-align: center }
-.projects-head h2 { font-family: var(--font-book); font-weight: 400; color: var(--ink); font-size: clamp(2rem, 4.5vw, 2.6rem); line-height: 1.15; margin: 0 0 0.75rem }
-.projects-head p { margin: 0 auto; font-size: 1.1rem; text-wrap: pretty }
-.jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; margin-top: 1.25rem; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase }
-.jump a { text-decoration: none } .jump a:hover { text-decoration: underline }
-.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 1.75rem 0 0 }
-.filters button { font: inherit; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; background: transparent; color: var(--sepia); border: 1px solid color-mix(in srgb, var(--sepia) 45%, transparent); border-radius: 999px; padding: 0.4rem 0.85rem }
-.filters button[aria-pressed="true"] { background: var(--sepia); color: var(--wash); border-color: var(--sepia) }
-.project-list { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 3.5rem }
-.project { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1.5rem 2.75rem; align-items: start }
-.project:nth-child(even) .shots { order: 2 }
-.shots { display: grid; gap: 0.75rem; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); align-items: start; min-width: 0 }
-.shots img, .gallery img { display: block; width: 100%; height: auto; box-shadow: 0 10px 18px -10px rgba(62,49,40,.35) }
-.project .info { min-width: 0 }
-.project .kind { margin: 0; font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--biro) }
-.project h3 { margin: 0.35rem 0 0.75rem; font-family: var(--font-book); font-weight: 400; font-size: 1.6rem; line-height: 1.2; color: var(--ink); text-wrap: balance }
-.project p { margin: 0 0 0.85rem }
-.project .info b { font-weight: 500; color: var(--ink) }
-.listen { margin: 0.25rem 0 1rem; padding: 0.75rem 0.9rem; background: color-mix(in srgb, var(--millie) 30%, var(--wash)); border-radius: 3px; max-width: 26rem }
-.listen figcaption { margin: 0 0 0.45rem; font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--biro) }
-.listen audio { display: block; width: 100%; height: 2.25rem }
-.project .role { font-size: 0.92rem; font-style: italic }
-.tags { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; margin-top: 0.5rem }
-.tags a { font-size: 0.78rem; letter-spacing: 0.06em; text-decoration: none; color: var(--c); border-bottom: 1px solid currentColor }
-.see-all { text-align: center; margin-top: 2rem }
-.gallery-h { text-align: center; margin: 5rem 0 0.25rem; font-family: var(--font-book); font-weight: 400; font-size: 1.05rem; letter-spacing: 0.5em; text-transform: lowercase; color: var(--biro) }
-.gallery { columns: 3 15rem; column-gap: 1.25rem; margin-top: 1.75rem }
-.gallery figure { break-inside: avoid; margin: 0 0 1.5rem }
-.gallery figcaption { margin-top: 0.55rem; font-size: 0.88rem; line-height: 1.4 }
-.gallery figcaption b { font-family: var(--font-book); font-weight: 400; color: var(--sepia) }
-.photo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1.75rem auto 0; max-width: 52rem }
-.photo-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 10px 18px -10px rgba(62,49,40,.35) }
-@media (max-width: 720px) {
-  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .project { grid-template-columns: 1fr }
-  .project:nth-child(even) .shots { order: 0 }
-}
 
-footer { text-align: center; margin-top: 4rem; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sepia) }
 
-@media (max-width: 720px) {
-  .page-grid { grid-template-columns: 1fr; gap: 0.5rem }
-  .work { grid-template-columns: 1fr; max-width: 26rem }
-  .piece .say { display: none }
-  .topbar { justify-content: center }
-}
-@media (prefers-reduced-motion: reduce) {
-  .piece, .piece .say { transition: none }
-  .piece:hover, .piece:focus-visible { transform: none }
-}
+<div class="daisies" aria-hidden="true"></div>
+<div class="banner" id="top"><div class="bwrap"><h2>The art of the everyday</h2><a class="shopnow" href="#shop">Shop now</a></div></div>
+
+<style>
+#shop{padding:48px 0 24px}
+.shophead{margin-bottom:16px}
+#colls button{min-height:36px;font-size:14px;background:none}
+#colls button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
+.shophead h2{font-size:clamp(30px,4vw,40px)}
+.note{font-size:13px;color:var(--soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.chips button[aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.p{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.p .img{border:0;padding:8px 8px 0;background:var(--card);display:block;width:100%}
+.p .img img{border-radius:10px}
+.p img{width:100%;aspect-ratio:1;object-fit:cover;display:block;transition:transform .3s}
+.p .img:hover img{transform:scale(1.03)}
+.p .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.p .col{font-size:13px;color:var(--soft)}
+.p h3{font-size:19px}
+.p .addbtn{flex:none;padding:0 22px;min-height:40px}
+.price{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.price b{font-size:17px;color:var(--teal)}
+.price span{font-size:13px}
+.price span{font-size:14px;color:var(--soft)}
+.min{font-size:13px;color:var(--brick)}
+.add{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.qty button{width:40px;height:44px;border:0;background:none;font-size:20px}
+.qty input{width:44px;text-align:center;border:0;background:none;font-size:16px}
+.addbtn{flex:1;min-height:44px;border-radius:999px;border:0;background:var(--teal);color:var(--bg);font-weight:500}
+</style>
+<style>
+.cats{padding:44px 0 8px}
+.cats .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.cats button{border:0;padding:0;background:none;text-align:center;color:var(--ink)}
+.cats img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:6px}
+.cats span{display:block;margin-top:10px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:24px;line-height:1}
+#colstory{font-family:'EB Garamond',serif;font-style:italic;font-size:18px;max-width:46em;margin:0 0 18px;min-height:1.4em}
 </style>
 
-<main>
-  <header class="topbar">
-    <a class="home-link" href="#">Still Life Studio</a>
-    <nav aria-label="Site">
-      <a href="#services">Services</a>
-      <a href="#projects">Past work</a>
-      <a class="cta solid" href="#book">Let’s chat</a>
-    </nav>
-  </header>
-
-  <!-- HOME -->
-  <div id="home">
-    <div class="mast">
-      <h1>Still Life Studio</h1>
-      <p class="tag"><span class="nw">Branding &amp; Marketing</span> · <span class="nw">Klara Ingersoll</span></p>
-    </div>
-
-    <nav class="stage" aria-label="Services">
-      <a class="piece p-bowl" href="#identity"><img src="cutouts/bowl.png" alt=""><span class="say">Brand identity</span><span class="sr">Brand identity</span></a>
-      <a class="piece p-pineapple" href="#social"><img src="cutouts/pineapple.png" alt=""><span class="say">Social media</span><span class="sr">Social media</span></a>
-      <a class="piece p-flower" href="#photo"><img src="cutouts/flower.png" alt=""><span class="say">Photo &amp; editorial</span><span class="sr">Photo and editorial</span></a>
-      <a class="piece p-peach" href="#newsletters"><img src="cutouts/peach.png" alt=""><span class="say">Newsletters &amp; interviews</span><span class="sr">Newsletters and interviews</span></a>
-      <a class="piece p-orange" href="#print"><img src="cutouts/orange.png" alt=""><span class="say">Print &amp; merch</span><span class="sr">Print and merch</span></a>
-      <a class="piece p-slice" href="#strategy"><img src="cutouts/slice.png" alt=""><span class="say">Strategy &amp; workshops</span><span class="sr">Strategy and workshops</span></a>
-      <a class="piece p-wedge" href="#story"><img src="cutouts/wedge.png" alt=""><span class="say">Story &amp; copywriting</span><span class="sr">Brand story and copywriting</span></a>
-    </nav>
-
-    <p class="lede">A branding, marketing and media studio to help you slow down and share the story of your work with care.</p>
-    <p class="lede">I’m an artistic director and creative coach, and my whole life I’ve been dedicated to collaborative creative projects. I listen closely and ask lots of questions. I design identities, print and merch, photograph people and places, and write the stories that hold it all together, for makers, nonprofits, authors and towns. I trained as a radio journalist, taught design, and hold a master’s in regional planning focused on cultural landscapes and place identity. My process draws on mindfulness and on research into how the creative process works.</p>
-
-    <h2 class="home-h home-ask" id="services"><span>What can I help you with?</span></h2>
-    <ul class="menu">
-      <li><a href="#social" style="--c: var(--c-leaves)"><img src="cutouts/pineapple.png" alt=""><span><b>Social media</b><small>Post and story graphics, templates, content calendars</small></span></a></li>
-      <li><a href="#newsletters" style="--c: var(--c-peach)"><img src="cutouts/peach.png" alt=""><span><b>Newsletters &amp; interviews</b><small>Newsletter design, maker interviews, email campaigns</small></span></a></li>
-      <li><a href="#photo" style="--c: var(--c-flower)"><img src="cutouts/flower.png" alt=""><span><b>Photo &amp; editorial</b><small>Shoots, art direction, editorial spreads, magazines</small></span></a></li>
-      <li><a href="#print" style="--c: var(--c-orange)"><img src="cutouts/orange.png" alt=""><span><b>Print &amp; merch</b><small>Posters, book covers, invitations, hats, shirts, mugs</small></span></a></li>
-      <li><a href="#identity" style="--c: var(--c-bowl)"><img src="cutouts/bowl.png" alt=""><span><b>Brand identity</b><small>Logo, palette, typefaces, guidelines</small></span></a></li>
-      <li><a href="#story" style="--c: var(--c-lemon)"><img src="cutouts/wedge.png" alt=""><span><b>Story &amp; copywriting</b><small>Origin story, about page, website and press copy</small></span></a></li>
-      <li><a href="#strategy" style="--c: var(--c-orange)"><img src="cutouts/slice.png" alt=""><span><b>Strategy &amp; workshops</b><small>Listening sessions, marketing plans, team workshops</small></span></a></li>
-    </ul>
-    <p class="lede-cta"><a class="cta solid" href="#book">Let’s chat</a></p>
-
-    <h2 class="home-h" id="work">recent work</h2>
-    <div class="work">
-      <figure id="work-elements" data-cats="print">
-        <img src="work/postcard.jpg" alt="Watercolour and collage wedding sign: a pale yellow sun on a pink field, framed by painted leaves, with lavender sprigs and torn grey and blue paper hills" loading="lazy">
-        <figcaption><b>The Elements</b>Watercolour and collage wedding sign</figcaption>
-      </figure>
-      <figure id="work-window" data-cats="print">
-        <img src="work/below-the-window.jpg" alt="Book cover for Below the Window: a rust-red window frame drawn over a pale yellow brick pattern" loading="lazy">
-        <figcaption><b>Below the Window</b>Book cover design</figcaption>
-        <blockquote class="testimonial">
-          <p>“Klara offered foundational support on key elements of my art/architecture book, <em>Below the Window</em> (2026), including place-based research, copy editing, and structural design. She also helped conceptualize and design the book cover, mindfully balancing my preferences with her own expertise in graphic design. Klara is creative, curious, endlessly collaborative and an asset to any team or individual who is lucky to work with her.”</p>
-          <footer>Anna Karayorgi, author</footer>
-        </blockquote>
-      </figure>
-      <figure id="work-quonk" data-cats="identity">
-        <img src="work/quonk-logo.jpg" alt="Quonk logo: an ornamented gold spiral, like the opening letter of a storybook, on royal blue" loading="lazy">
-        <figcaption><b>Quonk</b>Medieval-inspired logo design for an interactive theatre company</figcaption>
-      </figure>
-    </div>
-    <h2 class="home-h" id="projects">past work</h2>
-    <p class="home-sub">Identities, publications, places and events, each one shaped by listening first.</p>
-    <ul class="project-list">
-      <li class="project" id="work-orla" data-cats="newsletters story">
-        <div class="shots" style="--n: 1"><a class="feature-card" href="https://orlastories.substack.com/p/interview-with-justin-of-valdah" target="_blank" rel="noopener">
-          <img class="fc-img" src="work/orla/valdah-header.jpg" alt="The word valdah chain-stitched in pale yellow thread on raw selvedge denim, loose threads trailing across a dark wooden table" loading="lazy">
-          <span class="fc-pub">Orla Stories</span>
-          <span class="fc-title">Interview with Justin of valdah</span>
-          <span class="fc-sub">Reviving Vintage Denim Workwear</span>
-          <span class="fc-meta">By Klara Ingersoll · March 2026</span>
-          <span class="fc-read">Read the interview →</span>
-        </a>
-          <div class="orla-pair">
-            <img src="work/orla/valdah-machine.jpg" alt="A hand resting on a strip of denim stitched with valdah beside a black vintage Wilcox &amp; Gibbs sewing machine on a dark wooden table" loading="lazy">
-            <img src="work/orla/valdah-stencil.jpg" alt="Justin, in a striped work shirt and raw denim jeans with arched back pockets, leaning over a pale blue stencil machine" loading="lazy">
-          </div></div>
-        <div class="info">
-          <p class="kind">Newsletter · Interview</p>
-          <h3>Orla Stories: Justin of valdah</h3>
-          <p>An interview I wrote for Orla Stories, the journal of Orla, a shop in Western Massachusetts. I also helped define the voice and vision for the publication: long-form conversations with the artists and makers whose work Orla carries, visited in their own studios.</p>
-          <p>I visited Justin in his Northampton studio. His label, valdah, is named after his great-grandmother, a seamstress, and he makes clothes inspired by early and mid-century workwear on vintage machines, including a 1921 Singer 31 and a Wilcox &amp; Gibbs chain-stitcher. We talked about mule ear pockets, wartime workwear, a 1950s Lee “beer jacket” and why clothes should be worn until they wear out.</p>
-          <p class="role">What I did: Interviewing and writing, helping define the publication’s voice and vision</p>
-          <div class="tags"><a href="#newsletters" style="--c: var(--c-peach)">Newsletters &amp; interviews</a> <a href="#story" style="--c: var(--c-lemon)">Story &amp; copywriting</a></div>
-        </div>
-      </li>
-      <li class="project" id="work-syd" data-cats="identity photo">
-        <div class="shots" style="--n: 1">
-          <figure class="syd-fig">
-            <div class="syd-stage" role="img" aria-label="Syd White's home page: hand-embossed metal name plates floating over a pale green sky ringed with pink clouds">
-              <img class="syd-bg" src="work/syd/home-bg.jpg" alt=""><a class="syd-home" href="https://sydw3941.ic.tc/" target="_blank" rel="noopener" aria-label="Visit Syd White’s website (opens in a new tab)" style="left:1.91%;top:4.108%;width:14.931%"><img class="syd-btn" src="work/syd/btn-logo.png" alt="" style="position:static;display:block;width:100%;--r:-2deg"></a><img class="syd-btn" src="work/syd/btn-about.png" alt="" style="left:20.417%;top:21.317%;width:11.458%;--r:3deg"><img class="syd-btn" src="work/syd/btn-weddings.png" alt="" style="left:68.924%;top:21.955%;width:16.632%;--r:2.5deg"><img class="syd-btn" src="work/syd/btn-retail.png" alt="" style="left:40.417%;top:32.79%;width:21.007%;--r:-2.5deg"><img class="syd-btn" src="work/syd/btn-social.png" alt="" style="left:13.056%;top:45.113%;width:22.222%;--r:-3deg"><img class="syd-btn" src="work/syd/btn-renders.png" alt="" style="left:68.125%;top:50.708%;width:24.722%;--r:2.5deg"><img class="syd-btn" src="work/syd/btn-handmade.png" alt="" style="left:42.569%;top:55.737%;width:16.007%;--r:2deg"><img class="syd-btn" src="work/syd/btn-media.png" alt="" style="left:20.903%;top:68.768%;width:16.389%;--r:-2deg">
-            </div>
-            <figcaption>Home page. Hover over the plates to see them move, and click the Syd White plate to explore her site.</figcaption>
-          </figure>
-          <figure class="syd-fig">
-            <img src="work/syd/handmade-decor.jpg" alt="Syd White's Handmade decor page: a jute drum chandelier, a beaded pendant lamp, a stained glass nightlight and embossed metal tiles and frames, each cut out and floating on white" loading="lazy">
-            <figcaption>Handmade decor. I wanted each piece to look like it was floating in space, like a button you could pick up.</figcaption>
-          </figure>
-          <figure class="syd-refs">
-            <figcaption class="syd-refs-h">Visual references, from my course <em>Unreal Estate</em></figcaption>
-            <div class="syd-refs-row">
-              <figure><img src="work/syd/ref-pomegranates.jpg" alt="Film still from The Color of Pomegranates: costumed figures before a wall hung with rugs, textiles and gilded frames" loading="lazy"><figcaption><em>The Color of Pomegranates</em> (Sergei Parajanov, 1969): the wall of rugs and framed objects</figcaption></figure>
-              <figure><img src="work/syd/ref-shaker.jpg" alt="Shaker gift drawing: a pale blue house beneath a flowering tree, framed by a ring of diamonds, birds and blossoms" loading="lazy"><figcaption>Shaker gift drawing: everything arranged, ringed and floating on the page</figcaption></figure>
-            </div>
-          </figure>
-        </div>
-        <div class="info">
-          <p class="kind">Website · Art direction</p>
-          <h3>Syd White Portfolio</h3>
-          <p>A portfolio site for Syd, an event stylist who works mostly in fabric. Her professional work was mainly white weddings and corporate events, while her own eye runs richer and stranger, so the site needed to show both: a polished version of authentic.</p>
-          <p>My starting point was that Syd’s work is made by hand and arranged in rooms, so the site should feel arranged too. To emphasize that, I drew on visual references I had shared in <em>Unreal Estate</em>, a course I developed exploring the material culture of home: the film <em>The Color of Pomegranates</em>, with its walls of rugs and clustered objects, and Shaker gift drawings, where everything is arranged and floating on the page. I also looked to Sheila Hicks, Shona Heath and David Stark for their work with fabric and material. We steered away from pastels and anything florist-like toward deeper, jewel-toned and theatrical choices.</p>
-          <p>The home page became an assemblage. Syd embossed the navigation herself in metal; I cut each plate out, colour-corrected them into one consistent metal and set them floating in a cloud-ringed sky, so the buttons feel like objects suspended in space rather than menu items. They lift and tilt when you hover, like something you could reach out and take. Inside, I treated her handmade decor the same way, each piece cut out and floating on white, and gave installations titles like <em>Anthesis</em> and <em>Sea Change</em> so they read as artworks. I also laid out a matching resume.</p>
-          <p class="role">What I did: Research, art direction, home page concept and build, image editing, page layouts, titles and copy, resume design</p>
-          <p class="role"><a href="https://sydw3941.ic.tc/" target="_blank" rel="noopener">Visit Syd’s site →</a></p>
-          <div class="tags"><a href="#identity" style="--c: var(--c-bowl)">Brand identity</a> <a href="#photo" style="--c: var(--c-flower)">Photo &amp; editorial</a></div>
-        </div>
-      </li>
-      <li class="project" id="work-orange" data-cats="strategy identity print">
-        <div class="shots" style="--n: 1"><img src="work/kth/orange-downtown-plan.jpg?v=7" alt="Orange Riverfront Park and Wayfinding Plan: in the top corner, carved walnut signs with gilded lettering (the Welcome to Orange gateway sign and the Wheeler Memorial Library directional sign), a monarch and the palette; below, the concept site plan on the Millers River with a wayfinding sign planted with butterfly milkweed at each entrance, wildflowers in the rain gardens, an entrance archway and string-lit promenade, brick paving, a music stage, a plaza with movable seating, machine-part sculptures, a stargazing bar, rain gardens and a riverwalk" loading="lazy"></div>
-        <div class="info">
-          <p class="kind">Community research · Wayfinding · Placemaking</p>
-          <h3>Making Downtown Orange a Gathering Place</h3>
-          <p>At the main intersection downtown, the highway signs all pointed travellers out of Orange, toward other towns. Down by the Millers River, teenagers were already gathering on the old industrial riverfront. Instead of moving people along, I set out to give them reasons to stay: signs that welcome people into downtown, and a riverfront park built around how the place was already being used.</p>
-          <p>Community surveys showed what residents loved: flight, from parachuting at the Jump Town airfield to the monarch butterfly migration, and the nickname “The Friendly Town.” That became a family of carved wooden signs with gilded lettering and parachutes over the river, along with identity guidelines and location maps. Each sign is planted with butterfly milkweed, making them natural signs for nature’s wayfinders. At the riverfront, I mapped how people used the site and documented its industrial artefacts, then designed a park that reuses machinery from nearby factories, with a “star bar” for stargazing, a music stage, rain gardens and lighting.</p>
-          <p class="role">What I did: Community research and surveys, site mapping, visual identity, guidelines, signage design, park concept design</p>
-          <div class="tags"><a href="#strategy" style="--c: var(--c-orange)">Strategy &amp; workshops</a> <a href="#identity" style="--c: var(--c-bowl)">Brand identity</a> <a href="#print" style="--c: var(--c-orange)">Print &amp; merch</a></div>
-        </div>
-      </li>
-      <li class="project" id="work-valley" data-cats="strategy print">
-        <div class="shots" style="--n: 1"><img src="work/kth/valley-on-board.jpg" alt="Workshop participants marking up a regional transit map" loading="lazy"></div>
-        <div class="info">
-          <p class="kind">Engagement · Workshops · Media</p>
-          <h3>Valley on Board Transit Study</h3>
-          <p>A Federal Transit Administration HOPE grant project in western Massachusetts, reaching communities usually left out of transport planning, including Environmental Justice communities and rural residents.</p>
-          <p>I designed engagement tools that made planning trade-offs feel concrete: a “would you rather” conversation card game and a polling system using custom “bus bucks.” Television appearances and media outreach brought in people who never come to public meetings.</p>
-          <p class="role">What I did: Engagement design, workshop facilitation, media outreach, presentation materials</p>
-          <div class="tags"><a href="#strategy" style="--c: var(--c-orange)">Strategy &amp; workshops</a> <a href="#print" style="--c: var(--c-orange)">Print &amp; merch</a></div>
-        </div>
-      </li>
-      <li class="project" id="work-housemates" data-cats="photo identity strategy">
-        <div class="shots" style="--n: 2"><img src="work/kth/housemates-covers.jpg" alt="Housemates Magazine covers: red, black and multicoloured cut-paper tulips in four colourways" loading="lazy"><img src="work/kth/housemates-workshop.jpg" alt="Poster for the Housemates workshop at the Harvard GSD Design Research Forum" loading="lazy"></div>
-        <div class="info">
-          <p class="kind">Editorial · Brand identity · Events</p>
-          <h3>Housemates Magazine</h3>
-          <p>A magazine about living together: the housemate relationship, which is how many young people live, yet rarely gets told as a story.</p>
-          <p>I collaborated on the logo, edited the magazine and co-led a speculative design workshop with Harvard Graduate School of Design’s Design Research Forum, asking architects and designers to draw what “home” means to them.</p>
-          <p class="role">What I did: Logo (in collaboration), editorial, event design, workshop facilitation</p>
-          <div class="tags"><a href="#photo" style="--c: var(--c-flower)">Photo &amp; editorial</a> <a href="#identity" style="--c: var(--c-bowl)">Brand identity</a> <a href="#strategy" style="--c: var(--c-orange)">Strategy &amp; workshops</a></div>
-        </div>
-      </li>
-      <li class="project" id="work-okay" data-cats="photo identity social">
-        <div class="shots" style="--n: 2"><img src="work/kth/okay-issue-2.jpg" alt="OKAY Mag Issue 2, Pink Drink: cover with two young women leaning together" loading="lazy"><img src="work/kth/okay-site.jpg" alt="OKAY Magazine website with a contributor list on a red and yellow shape" loading="lazy"></div>
-        <div class="info">
-          <p class="kind">Publishing · Community</p>
-          <h3>OKAY Magazine</h3>
-          <p>A feminist publication and art collective I co-founded, designed, edited and published, made as an alternative to the slick look of commercial fashion magazines.</p>
-          <p>Issues were organised around themes like “the color pink,” with a DIY zine aesthetic that welcomed imperfection. The community grew through printed issues, a website and an online reading group for bell hooks’ <em>All About Love</em>.</p>
-          <p class="role">What I did: Co-founder, art direction, design, editing, community building</p>
-          <div class="tags"><a href="#photo" style="--c: var(--c-flower)">Photo &amp; editorial</a> <a href="#identity" style="--c: var(--c-bowl)">Brand identity</a> <a href="#social" style="--c: var(--c-leaves)">Social media</a></div>
-        </div>
-      </li>
-      <li class="project" id="work-lowtide" data-cats="story">
-        <div class="shots" style="--n: 1"><img src="work/kth/low-tide.jpg" alt="Low Tide podcast cover art: illustrated figures wading in a tide pool under a pale sun" loading="lazy"></div>
-        <div class="info">
-          <p class="kind">Audio · Storytelling</p>
-          <h3>Low Tide Podcast</h3>
-          <p>A podcast I produced, co-wrote and co-hosted, treating the news as a beach to comb at low tide together rather than something to consume alone.</p>
-          <p>It mixed reporting, conversation and narrative storytelling, including an episode on union organising at McLean Hospital. I composed the theme song in the style of a children’s TV show, a playful sound that told listeners this would be a different kind of political show.</p>
-          <figure class="listen">
-            <figcaption>Listen to the theme song</figcaption>
-            <audio controls preload="none" src="work/audio/low-tide-theme.mp3">Your browser can’t play this audio.</audio>
-          </figure>
-          <p class="role">What I did: Producing, writing, hosting, theme song</p>
-          <div class="tags"><a href="#story" style="--c: var(--c-lemon)">Story &amp; copywriting</a></div>
-        </div>
-      </li>
-      <li class="project" id="work-galleries" data-cats="identity strategy">
-        <div class="shots" style="--n: 2"><img src="work/kth/laundry-room.jpg" alt="Live music in a small white gallery room" loading="lazy"><img src="work/kth/crush-gallery.jpg" alt="A long woven textile hanging on a gallery wall" loading="lazy"></div>
-        <div class="info">
-          <p class="kind">Spaces · Visual identity</p>
-          <h3>The Laundry Room &amp; Crush Galleries</h3>
-          <p>Two galleries made from overlooked spaces. At King’s College, students already gathered in the underground laundry room, so it became a gallery for feminist work. In Halifax’s North End, a vacant convenience store became Crush Gallery.</p>
-          <p>Both kept the character of what the space had been. Crush’s hand-painted facade and logo grew from a soda can found on site.</p>
-          <p class="role">What I did: Concept, curation, identity, programming</p>
-          <div class="tags"><a href="#identity" style="--c: var(--c-bowl)">Brand identity</a> <a href="#strategy" style="--c: var(--c-orange)">Strategy &amp; workshops</a></div>
-        </div>
-      </li>
-    </ul>
-
-    <h3 class="gallery-h" id="photos">photos</h3>
-    <div class="photo-grid">
-      <img src="work/photos/photo-1.jpg" alt="Two young women in pink against a sunlit concrete wall, one holding a pale pink umbrella" loading="lazy">
-      <img src="work/photos/photo-2.jpg" alt="A hand holding a small mirror that reflects a face with closed eyes and coral eyeshadow" loading="lazy">
-      <img src="work/photos/photo-3.jpg" alt="A woman in a pink dress stands with arms outstretched against a concrete wall, casting a long shadow" loading="lazy">
-      <img src="work/photos/photo-4.jpg" alt="A woman in a pink coat and cream skirt kicks one leg high in front of a chain-link fence at dusk" loading="lazy">
-    </div>
-  </div>
-
-  <!-- SERVICE PAGES -->
-  <article class="page" id="social" hidden style="--tint: var(--pool); --tilt: -3deg; --c: var(--c-leaves)">
-    <a class="back" href="#">← All services</a>
-    <div class="page-grid">
-      <div class="hero-piece" style="--w: 250px">
-        <img src="cutouts/pineapple.png" alt="Papercut pineapple leaves">
-        <p class="book-label">the leaves</p>
-        <p class="prompt">Find a plant you have kept for a while.
-Notice which leaves turned toward the light.
-Ask yourself: where is my attention already going,
-and what would grow if I tended it?</p>
-      </div>
-      <div class="copy">
-        <h2>Social media</h2>
-        <p class="lead">Posts that look like you on every platform, and a rhythm you can actually keep.</p>
-        <p>A set of graphics and templates built from your identity, so each post feels considered without starting from scratch. The best posts usually show the work being made.</p>
-        <h3>What this includes</h3>
-        <ul>
-          <li>Post, carousel and story graphics</li>
-          <li>Editable templates for your team</li>
-          <li>Content calendar and caption writing</li>
-          <li>Launch and event announcements</li>
-        </ul>
-      </div>
-    </div>
-  </article>
-
-  <article class="page" id="newsletters" hidden style="--tint: var(--sage); --tilt: -2deg; --c: var(--c-peach)">
-    <a class="back" href="#">← All services</a>
-    <div class="page-grid">
-      <div class="hero-piece" style="--w: 160px">
-        <img src="cutouts/peach.png" alt="Papercut peach on a green leaf">
-        <p class="book-label">the peach</p>
-      </div>
-      <div class="copy">
-        <h2>Newsletters &amp; interviews</h2>
-        <p class="lead">A newsletter that celebrates the people in your community and helps the world of your work grow.</p>
-        <p>I love meeting the makers, friends and collaborators who are part of your story, visiting them where they work and asking about what inspires them. Each issue welcomes your readers a little further into the world you’re building, with interviews, behind-the-scenes photos and a first look at what’s coming next. A small list of people who really care is worth more than a big audience scrolling past, and it’s yours to keep.</p>
-        <h3>What this includes</h3>
-        <ul>
-          <li>Newsletter design and templates</li>
-          <li>Interviews with makers and collaborators, with photos</li>
-          <li>Your first issues, written together</li>
-          <li>Email campaigns for launches</li>
-        </ul>
-        <h3>Example</h3>
-        <p><a href="https://substack.com/@orlastories" target="_blank" rel="noopener">Orla Stories</a>. I helped define the voice and vision for this journal and wrote its interview with Justin of valdah, telling the story behind his label.</p>
-      </div>
-    </div>
-  </article>
-
-  <article class="page" id="photo" hidden style="--tint: var(--pinkie); --tilt: 4deg; --c: var(--c-flower)">
-    <a class="back" href="#">← All services</a>
-    <div class="page-grid">
-      <div class="hero-piece" style="--w: 150px">
-        <img src="cutouts/flower.png" alt="Papercut pink carnation">
-        <p class="book-label">the flower</p>
-        <p class="prompt">Find a flower that is beginning to turn.
-Paint it today.
-Paint it again in three days.
-Notice what changed.
-Ask yourself: what have I been waiting to begin
-because I cannot yet see how it ends?</p>
-      </div>
-      <div class="copy">
-        <h2>Photo &amp; editorial</h2>
-        <p class="lead">Pictures and pages that give your work room to be looked at slowly.</p>
-        <p>From planning a shoot to laying out the finished spread. I have co-founded, art directed and designed magazines, and I bring the same care to lookbooks, catalogues and features about your work.</p>
-        <h3>What this includes</h3>
-        <ul>
-          <li>Photo shoots and art direction</li>
-          <li>Editorial spreads and features</li>
-          <li>Magazines, zines and lookbooks</li>
-          <li>Catalogues and annual reports</li>
-        </ul>
-        <h3>Photography</h3>
-        <div class="svc-photos">
-          <img src="work/photos/photo-1.jpg" alt="Two young women in pink against a sunlit concrete wall, one holding a pale pink umbrella" loading="lazy">
-          <img src="work/photos/photo-3.jpg" alt="A woman in a pink dress stands with arms outstretched against a concrete wall, casting a long shadow" loading="lazy">
-          <img src="work/photos/photo-2.jpg" alt="A hand holding a small mirror that reflects a face with closed eyes and coral eyeshadow" loading="lazy">
-          <img src="work/photos/photo-4.jpg" alt="A woman in a pink coat and cream skirt kicks one leg high in front of a chain-link fence at dusk" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <article class="page" id="print" hidden style="--tint: var(--millie); --tilt: 3deg; --c: var(--c-orange)">
-    <a class="back" href="#">← All services</a>
-    <div class="page-grid">
-      <div class="hero-piece" style="--w: 190px">
-        <img src="cutouts/orange.png" alt="Papercut orange">
-        <p class="book-label">the orange</p>
-      </div>
-      <div class="copy">
-        <h2>Print &amp; merch</h2>
-        <p class="lead">Things people can hold, pin up and keep: the poster on the wall, the invitation on the fridge, the mug someone reaches for every morning.</p>
-        <p>Print is where a brand becomes part of a place and part of people’s everyday lives. I design printed pieces and merchandise with real care for paper, material and finish, and work with printers and makers I trust, looking after production from first sample to delivery.</p>
-        <h3>Print</h3>
-        <ul>
-          <li>Event and production posters</li>
-          <li>Book covers</li>
-          <li>Signage and wayfinding</li>
-          <li>Flyers and brochures</li>
-        </ul>
-        <h3>Invitations &amp; stationery</h3>
-        <ul>
-          <li>Wedding and event invitation suites</li>
-          <li>Save the dates, menus, place cards and signage</li>
-          <li>Letterpress, foil and hand-finished details</li>
-          <li>Greeting cards, postcards and notecards</li>
-        </ul>
-        <h3>Merchandise</h3>
-        <ul>
-          <li>Embroidered hats and caps</li>
-          <li>T-shirts, sweatshirts and workwear</li>
-          <li>Mugs and ceramics</li>
-          <li>Tote bags, scarves and textiles</li>
-          <li>Enamel pins, patches and stickers</li>
-          <li>Art prints and zines</li>
-          <li>Packaging, hang tags and labels</li>
-        </ul>
-      </div>
-    </div>
-  </article>
 
 
-  <article class="page" id="identity" hidden style="--tint: var(--pool); --tilt: 0deg; --c: var(--c-bowl)">
-    <a class="back" href="#">← All services</a>
-    <div class="page-grid">
-      <div class="hero-piece" style="--w: 300px">
-        <img src="cutouts/bowl.png" alt="Papercut bowl with a blue rim">
-        <p class="book-label">the bowl</p>
-        <p class="prompt">Find a container. Trace its outline.
-Inside its outline, write down
-what it has held.
-Ask yourself: what am I holding?
-What do I want to be holding?
-What can I release?</p>
-      </div>
-      <div class="copy">
-        <h2>Brand identity</h2>
-        <p class="lead">The bowl that holds everything else: a visual language people recognise wherever they meet you.</p>
-        <p>We decide what your brand holds and what it can let go of. Then we give it a look that feels the way your work feels, and guidelines so every post, page and poster belongs together.</p>
-        <h3>What this includes</h3>
-        <ul>
-          <li>Logo and marks</li>
-          <li>Colour palette and typefaces</li>
-          <li>Positioning, naming and taglines</li>
-          <li>Brand guidelines</li>
-        </ul>
-      </div>
-    </div>
-  </article>
-
-  <article class="page" id="story" hidden style="--tint: var(--millie); --tilt: 9deg; --c: var(--c-lemon)">
-    <a class="back" href="#">← All services</a>
-    <div class="page-grid">
-      <div class="hero-piece" style="--w: 90px">
-        <img src="cutouts/wedge.png" alt="Papercut lemon wedge">
-        <p class="book-label">the lemon</p>
-        <p class="prompt">Print out a story you know too well.
-Cut it up.
-Rearrange it.
-Read it again,
-and see what is revealed.</p>
-      </div>
-      <div class="copy">
-        <h2>Story &amp; copywriting</h2>
-        <p class="lead">The words underneath everything you make.</p>
-        <p>Where you come from, what drives you, what you will not compromise on. We read it aloud, cut it back and build it up again until it holds, then carry it into every page and post.</p>
-        <h3>What this includes</h3>
-        <ul>
-          <li>Origin story and about page</li>
-          <li>Brand narrative, in long and short versions</li>
-          <li>Website and product copy</li>
-          <li>Press releases and funding applications</li>
-        </ul>
-      </div>
-    </div>
-  </article>
-
-  <article class="page" id="strategy" hidden style="--tint: var(--pinkie); --tilt: -8deg; --c: var(--c-orange)">
-    <a class="back" href="#">← All services</a>
-    <div class="page-grid">
-      <div class="hero-piece" style="--w: 85px">
-        <img src="cutouts/slice.png" alt="Papercut orange slice">
-        <p class="book-label">the slice</p>
-      </div>
-      <div class="copy">
-        <h2>Strategy &amp; workshops</h2>
-        <p class="lead">Every project begins by listening. Not ready for a whole project? Start with one slice.</p>
-        <p>We talk about how you started, who keeps coming back to you and what your audience is looking for. From there we plan which channels are worth your time and when to launch. Workshops draw on <em>Still Life: Simple Prompts for Creative Practice</em>, my small book of exercises built around the objects in this bowl.</p>
-        <h3>What this includes</h3>
-        <ul>
-          <li>Listening sessions with you and your customers</li>
-          <li>Marketing plan and seasonal calendar</li>
-          <li>Campaigns, launches and events</li>
-          <li>One-to-one sessions and team workshops</li>
-        </ul>
-      </div>
-    </div>
-  </article>
-
-  <article class="page" id="book" hidden style="--tint: var(--pool); --tilt: 0deg; --c: var(--sepia)">
-    <a class="back" href="#">← Back to the bowl</a>
-    <div class="page-grid">
-      <div class="hero-piece" style="--w: 300px">
-        <img src="cutouts/bowl.png" alt="Papercut bowl with a blue rim">
-      </div>
-      <div class="copy">
-        <h2>Let’s chat</h2>
-        <p class="lead">I’d love to hear about your work and where you feel stuck. No preparation needed and no obligation.</p>
-        <p class="calendly"><a href="https://calendly.com/klara-ingersoll" target="_blank" rel="noopener">Pick a time on Calendly →</a></p>
-        <p class="calendly-note">Choose any open slot and you’ll get a confirmation with a video link.</p>
-        <h3>Prefer email?</h3>
-        <div class="contact">
-          <code id="email-addr">klara.ingersoll@gmail.com</code>
-          <button type="button" id="copy-email">Copy address</button>
-        </div>
-      </div>
-    </div>
-  </article>
+<style>
+.favs{padding:48px 0 8px}
+.favs h2{font-family:Marcellus,Georgia,serif;font-style:normal;color:#e0702a;font-size:clamp(36px,4.5vw,52px);margin-bottom:12px}
+</style>
 
 
-  <footer>Still Life Studio · Klara Ingersoll · Papercut collage by hand</footer>
-</main>
+<div class="daisies" aria-hidden="true"></div>
+<section id="shop"><div class="wrap">
+<div class="shophead">
+<div><h2>shop</h2></div>
+<div class="mode" role="group" aria-label="How are you buying?"><button type="button" data-mode="retail">For myself</button><button type="button" data-mode="wholesale">For my shop (wholesale)</button></div>
+</div>
+<div class="chips" id="chips"></div>
+<div class="chips" id="colls" style="margin:10px 0 14px"></div>
+<p id="colstory"></p>
+<div class="grid" id="grid"></div>
+</div></section>
+<div class="daisies" aria-hidden="true"></div>
+<section id="art" class="sec"><div class="wrap">
+<h2>art</h2>
+<p class="lede">Klara paints, carves and cuts paper. These are the collections behind Kept Studio’s calendars, prints and home goods.</p>
+<div class="artgrid"><figure class="art"><img src="art/barn-stars.jpg" alt="Barn Stars, by Klara Ingersoll" loading="lazy"><figcaption><b>Barn Stars</b>Pennsylvania Dutch barn stars, one for each full moon of 2027, ringed by the moon and the zodiac.</figcaption></figure><figure class="art"><img src="art/fruit-bowl.jpg" alt="Fruit Bowl, by Klara Ingersoll" loading="lazy"><figcaption><b>Fruit Bowl</b>A cut-paper still life that became the emblem of the studio: the art of the everyday.</figcaption></figure><figure class="art"><img src="art/willows.jpg" alt="Willows, by Klara Ingersoll" loading="lazy"><figcaption><b>Willows</b>Willows bending over a river of blue pastel, painted in layers of colour and line.</figcaption></figure><figure class="art"><img src="art/swans.jpg" alt="Swans, by Klara Ingersoll" loading="lazy"><figcaption><b>Swans</b>A linocut border of swans gliding through choppy water.</figcaption></figure><figure class="art"><img src="art/allium.jpg" alt="Allium, by Klara Ingersoll" loading="lazy"><figcaption><b>Allium</b>Allium bulbs that spiral and tumble across sage green.</figcaption></figure><figure class="art"><img src="art/houses.jpg" alt="Houses, by Klara Ingersoll" loading="lazy"><figcaption><b>Houses</b>A small house for every month, holding a fruit, an element and a zodiac sign.</figcaption></figure></div>
+<p class="more"><a href="#shop">Shop the collections →</a></p>
+</div></section>
+
+<div class="daisies" aria-hidden="true"></div>
+<section id="design" class="sec"><div class="wrap">
+<h2>design</h2>
+<p class="lede">A branding, marketing and media practice to help you slow down and share the story of your work with care. I listen closely and ask lots of questions. I design identities, print and merch, photograph people and places, and write the stories that hold it all together, for makers, nonprofits, authors and towns. I trained as a radio journalist, taught design, and hold a master’s in regional planning focused on cultural landscapes and place identity.</p>
+<h3 class="sub">What can I help you with?</h3>
+<div class="svcs"><details class="svc" id="social"><summary><img src="cutouts/pineapple.png" alt=""><span><b>Social media</b><small>Post and story graphics, templates, content calendars</small></span></summary><div class="svcbody"><p class="prompt"><span>the leaves</span>Find a plant you have kept for a while.<br>Notice which leaves turned toward the light.<br>Ask yourself: where is my attention already going, and what would grow if I tended it?</p><p>Posts that look like you on every platform, and a rhythm you can actually keep. A set of graphics and templates built from your identity, so each post feels considered without starting from scratch. The best posts usually show the work being made.</p><ul><li>Post, carousel and story graphics</li><li>Editable templates for your team</li><li>Content calendar and caption writing</li><li>Launch and event announcements</li></ul></div></details><details class="svc" id="newsletters"><summary><img src="cutouts/peach.png" alt=""><span><b>Newsletters &amp; interviews</b><small>Newsletter design, maker interviews, email campaigns</small></span></summary><div class="svcbody"><p>A newsletter that celebrates the people in your community and helps the world of your work grow. I love meeting the makers, friends and collaborators who are part of your story, visiting them where they work and asking about what inspires them. A small list of people who really care is worth more than a big audience scrolling past, and it’s yours to keep.</p><ul><li>Newsletter design and templates</li><li>Interviews with makers and collaborators, with photos</li><li>Your first issues, written together</li><li>Email campaigns for launches</li></ul></div></details><details class="svc" id="photo"><summary><img src="cutouts/flower.png" alt=""><span><b>Photo &amp; editorial</b><small>Shoots, art direction, editorial spreads, magazines</small></span></summary><div class="svcbody"><p class="prompt"><span>the flower</span>Find a flower that is beginning to turn.<br>Paint it today. Paint it again in three days.<br>Notice what changed.<br>Ask yourself: what have I been waiting to begin because I cannot yet see how it ends?</p><p>Pictures and pages that give your work room to be looked at slowly. From planning a shoot to laying out the finished spread. I have co-founded, art directed and designed magazines, and I bring the same care to lookbooks, catalogues and features about your work.</p><ul><li>Photo shoots and art direction</li><li>Editorial spreads and features</li><li>Magazines, zines and lookbooks</li><li>Catalogues and annual reports</li></ul></div></details><details class="svc" id="print"><summary><img src="cutouts/orange.png" alt=""><span><b>Print &amp; merch</b><small>Posters, book covers, invitations, hats, shirts, mugs</small></span></summary><div class="svcbody"><p>Things people can hold, pin up and keep: the poster on the wall, the invitation on the fridge, the mug someone reaches for every morning. I design printed pieces and merchandise with real care for paper, material and finish, and work with printers and makers I trust, looking after production from first sample to delivery.</p><ul><li>Posters, book covers, signage and wayfinding</li><li>Wedding and event invitation suites</li><li>Greeting cards, postcards and notecards</li><li>Hats, shirts, mugs, totes, pins and packaging</li></ul></div></details><details class="svc" id="identity"><summary><img src="cutouts/bowl.png" alt=""><span><b>Brand identity</b><small>Logo, palette, typefaces, guidelines</small></span></summary><div class="svcbody"><p class="prompt"><span>the bowl</span>Find a container. Trace its outline.<br>Inside its outline, write down what it has held.<br>Ask yourself: what am I holding? What do I want to be holding? What can I release?</p><p>The bowl that holds everything else: a visual language people recognise wherever they meet you. We decide what your brand holds and what it can let go of. Then we give it a look that feels the way your work feels, and guidelines so every post, page and poster belongs together.</p><ul><li>Logo and marks</li><li>Colour palette and typefaces</li><li>Positioning, naming and taglines</li><li>Brand guidelines</li></ul></div></details><details class="svc" id="story"><summary><img src="cutouts/wedge.png" alt=""><span><b>Story &amp; copywriting</b><small>Origin story, about page, website and press copy</small></span></summary><div class="svcbody"><p class="prompt"><span>the lemon</span>Print out a story you know too well.<br>Cut it up. Rearrange it.<br>Read it again, and see what is revealed.</p><p>The words underneath everything you make. Where you come from, what drives you, what you will not compromise on. We read it aloud, cut it back and build it up again until it holds, then carry it into every page and post.</p><ul><li>Origin story and about page</li><li>Brand narrative, in long and short versions</li><li>Website and product copy</li><li>Press releases and funding applications</li></ul></div></details><details class="svc" id="strategy"><summary><img src="cutouts/slice.png" alt=""><span><b>Strategy &amp; workshops</b><small>Listening sessions, marketing plans, team workshops</small></span></summary><div class="svcbody"><p>Every project begins by listening. Not ready for a whole project? Start with one slice. We talk about how you started, who keeps coming back to you and what your audience is looking for. From there we plan which channels are worth your time and when to launch. Workshops draw on <i>Still Life: Simple Prompts for Creative Practice</i>, my small book of exercises built around the objects in this bowl.</p><ul><li>Listening sessions with you and your customers</li><li>Marketing plan and seasonal calendar</li><li>Campaigns, launches and events</li><li>One-to-one sessions and team workshops</li></ul></div></details></div>
+<h3 class="sub">Recent work</h3>
+<div class="recent"><figure class="work"><img src="work/postcard.jpg" alt="Watercolour and collage wedding sign: a pale yellow sun on a pink field, framed by painted leaves" loading="lazy"><figcaption><b>The Elements</b>Watercolour and collage wedding sign</figcaption></figure><figure class="work"><img src="work/below-the-window.jpg" alt="Book cover for Below the Window: a rust-red window frame drawn over a pale yellow brick pattern" loading="lazy"><figcaption><b>Below the Window</b>Book cover design</figcaption></figure><figure class="work"><img src="work/quonk-logo.jpg" alt="Quonk logo: an ornamented gold spiral on royal blue" loading="lazy"><figcaption><b>Quonk</b>Medieval-inspired logo design for an interactive theatre company</figcaption></figure></div>
+<blockquote>“Klara offered foundational support on key elements of my art/architecture book, <i>Below the Window</i> (2026), including place-based research, copy editing, and structural design. She also helped conceptualize and design the book cover, mindfully balancing my preferences with her own expertise in graphic design. Klara is creative, curious, endlessly collaborative and an asset to any team or individual who is lucky to work with her.”<cite>Anna Karayorgi, author</cite></blockquote>
+<h3 class="sub">Past work</h3>
+<p class="lede" style="margin-top:-6px">Identities, publications, places and events, each one shaped by listening first.</p>
+<div class="past"><article class="pw"><img src="work/orla/valdah-header.jpg" alt="The word valdah chain-stitched in pale yellow thread on raw selvedge denim" loading="lazy"><div><span class="kind">Newsletter · Interview</span><h3>Orla Stories: Justin of valdah</h3><p>An interview I wrote for Orla Stories, the journal of Orla, a shop in Western Massachusetts. I also helped define the voice and vision for the publication: long-form conversations with the artists and makers whose work Orla carries, visited in their own studios.</p><details><summary>Read more</summary><p>I visited Justin in his Northampton studio. His label, valdah, is named after his great-grandmother, a seamstress, and he makes clothes inspired by early and mid-century workwear on vintage machines, including a 1921 Singer 31 and a Wilcox &amp; Gibbs chain-stitcher. We talked about mule ear pockets, wartime workwear, a 1950s Lee “beer jacket” and why clothes should be worn until they wear out.</p><p class="did"><b>What I did:</b> Interviewing and writing, helping define the publication’s voice and vision</p><a href="https://orlastories.substack.com/p/interview-with-justin-of-valdah">Read the interview →</a></details></div></article><article class="pw"><img src="work/syd/handmade-decor.jpg" alt="Syd White’s handmade decor page: pieces cut out and floating on white" loading="lazy"><div><span class="kind">Website · Art direction</span><h3>Syd White Portfolio</h3><p>A portfolio site for Syd, an event stylist who works mostly in fabric. Her professional work was mainly white weddings and corporate events, while her own eye runs richer and stranger, so the site needed to show both: a polished version of authentic.</p><details><summary>Read more</summary><p>My starting point was that Syd’s work is made by hand and arranged in rooms, so the site should feel arranged too. I drew on visual references from Unreal Estate, a course I developed exploring the material culture of home: the film <i>The Color of Pomegranates</i>, with its walls of rugs and clustered objects, and Shaker gift drawings, where everything is arranged and floating on the page. The home page became an assemblage: Syd embossed the navigation herself in metal, and I cut each plate out and set them floating in a cloud-ringed sky, so the buttons feel like objects suspended in space.</p><p class="did"><b>What I did:</b> Research, art direction, home page concept and build, image editing, page layouts, titles and copy, resume design</p><a href="https://sydw3941.ic.tc/">Visit Syd’s site →</a></details></div></article><article class="pw"><img src="work/kth/valley-on-board.jpg" alt="Workshop participants marking up a regional transit map" loading="lazy"><div><span class="kind">Engagement · Workshops · Media</span><h3>Valley on Board Transit Study</h3><p>A Federal Transit Administration HOPE grant project in western Massachusetts, reaching communities usually left out of transport planning, including Environmental Justice communities and rural residents.</p><details><summary>Read more</summary><p>I designed engagement tools that made planning trade-offs feel concrete: a “would you rather” conversation card game and a polling system using custom “bus bucks.” Television appearances and media outreach brought in people who never come to public meetings.</p><p class="did"><b>What I did:</b> Engagement design, workshop facilitation, media outreach, presentation materials</p></details></div></article><article class="pw"><img src="work/kth/housemates-covers.jpg" alt="Housemates Magazine covers: cut-paper tulips in four colourways" loading="lazy"><div><span class="kind">Editorial · Brand identity · Events</span><h3>Housemates Magazine</h3><p>A magazine about living together: the housemate relationship, which is how many young people live, yet rarely gets told as a story.</p><details><summary>Read more</summary><p>I collaborated on the logo, edited the magazine and co-led a speculative design workshop with Harvard Graduate School of Design’s Design Research Forum, asking architects and designers to draw what “home” means to them.</p><p class="did"><b>What I did:</b> Logo (in collaboration), editorial, event design, workshop facilitation</p></details></div></article><article class="pw"><img src="work/kth/okay-issue-2.jpg" alt="OKAY Mag Issue 2, Pink Drink: cover with two young women leaning together" loading="lazy"><div><span class="kind">Publishing · Community</span><h3>OKAY Magazine</h3><p>A feminist publication and art collective I co-founded, designed, edited and published, made as an alternative to the slick look of commercial fashion magazines.</p><details><summary>Read more</summary><p>Issues were organised around themes like “the color pink,” with a DIY zine aesthetic that welcomed imperfection. The community grew through printed issues, a website and an online reading group for bell hooks’ <i>All About Love</i>.</p><p class="did"><b>What I did:</b> Co-founder, art direction, design, editing, community building</p></details></div></article><article class="pw"><img src="work/kth/low-tide.jpg" alt="Low Tide podcast cover art: illustrated figures wading in a tide pool under a pale sun" loading="lazy"><div><span class="kind">Audio · Storytelling</span><h3>Low Tide Podcast</h3><p>A podcast I produced, co-wrote and co-hosted, treating the news as a beach to comb at low tide together rather than something to consume alone.</p><details><summary>Read more</summary><p>It mixed reporting, conversation and narrative storytelling, including an episode on union organising at McLean Hospital. I composed the theme song in the style of a children’s TV show, a playful sound that told listeners this would be a different kind of political show.</p><p class="did"><b>What I did:</b> Producing, writing, hosting, theme song</p><audio controls preload="none" src="work/audio/low-tide-theme.mp3">Your browser can’t play this audio.</audio></details></div></article><article class="pw"><img src="work/kth/crush-gallery.jpg" alt="A long woven textile hanging on a gallery wall" loading="lazy"><div><span class="kind">Spaces · Visual identity</span><h3>The Laundry Room &amp; Crush Galleries</h3><p>Two galleries made from overlooked spaces. At King’s College, students already gathered in the underground laundry room, so it became a gallery for feminist work. In Halifax’s North End, a vacant convenience store became Crush Gallery.</p><details><summary>Read more</summary><p>Both kept the character of what the space had been. Crush’s hand-painted facade and logo grew from a soda can found on site.</p><p class="did"><b>What I did:</b> Concept, curation, identity, programming</p></details></div></article></div>
+<h3 class="sub">Photography</h3>
+<div class="photos"><img src="work/photos/photo-1.jpg" alt="Two young women in pink against a sunlit concrete wall, one holding a pale pink umbrella" loading="lazy"><img src="work/photos/photo-3.jpg" alt="A woman in a pink dress with arms outstretched against a concrete wall, casting a long shadow" loading="lazy"><img src="work/photos/photo-2.jpg" alt="A hand holding a small mirror that reflects a face with closed eyes and coral eyeshadow" loading="lazy"><img src="work/photos/photo-4.jpg" alt="A woman in a pink coat kicks one leg high in front of a chain-link fence at dusk" loading="lazy"></div>
+<p class="more"><a class="cta" href="https://calendly.com/klara-ingersoll">Book a free chat →</a></p>
+</div></section>
+
+<div class="daisies" aria-hidden="true"></div>
+<section id="unreal" class="sec ue"><div class="wrap">
+<div class="uegrid">
+<img src="img/p/set-unreal-estate.jpg" alt="The Unreal Estate journal and card deck" loading="lazy">
+<div>
+<span class="kind">Course · card deck · journal</span>
+<h2>Unreal Estate</h2>
+<p class="lede">Practices for letting go. Unreal Estate began when Klara helped pack up her childhood home as her family moved overseas and found that every drawer held a story. It grew into a course on the material culture of home, and now a card deck and a journal for telling the stories held in the things we keep, so we can carry the people we love and let go of what we no longer need.</p>
+<ul class="uelist"><li><b>The card deck.</b> 60 cards in six suits, one for each week of the course, each moving from Look to Tell to Carry.</li><li><b>The journal.</b> Six weeks of pages to map a room from memory, record an interview with someone you love, build an altar and gather it all into an archive of home.</li><li><b>Sorting sessions.</b> Klara also helps people sort through and organize their own spaces, one box and one story at a time.</li></ul>
+<p class="more"><a class="cta" href="#shop" data-k="Unreal Estate">Preorder the deck and journal →</a></p>
+</div></div>
+</div></section>
+
+
+<style>
+#terms{padding:40px 0}
+#terms h2{font-size:clamp(28px,3.6vw,36px);margin-bottom:20px}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.terms div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+.terms h3{font-size:20px;margin-bottom:6px}
+.terms p{margin:0;font-size:15px;color:var(--soft)}
+</style>
+<section id="terms"><div class="wrap">
+<h2>wholesale</h2>
+<div class="terms">
+<div><h3>Minimums</h3><p>$150 to open, $100 to reorder. Gift wrap and stationery come in sixes per design, card decks in sixes, journals, tea towels and coasters in fours, calendars in threes, prints, aprons and deck-and-journal sets in twos. Kitchen goods are made to order and ship in 2 to 3 weeks.</p></div>
+<div><h3>Payment</h3><p>Card or prepayment on a first order. Net 30 once you've reordered.</p></div>
+<div><h3>Shipping</h3><p>Ships within 5 business days from Massachusetts. Damaged pieces are replaced free.</p></div>
+<div><h3>Packaging</h3><p>Glassine sleeves, paper belly bands and sticker seals. Shelf-ready, plastic-free.</p></div>
+</div>
+</div></section>
+
+<style>
+#about{background:var(--chip);padding:56px 0}
+#about img{border-radius:4px}
+#about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
+#about h2{font-size:clamp(28px,3.6vw,38px)}
+#about p{font-size:17px;max-width:38em}
+#about h2{margin-bottom:14px}
+#about img{width:100%;border-radius:8px;display:block}
+@media(max-width:760px){#about .wrap{grid-template-columns:1fr}}
+footer{background:var(--teal);color:#e6f2f3;padding:28px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:#fff}
+</style>
+<div class="daisies" aria-hidden="true"></div>
+<section id="about"><div class="wrap">
+<img src="img/about-willows.jpg" alt="Klara's willows pastel drawing in a wooden frame, leaning against a white wall">
+<div>
+<h2>about</h2>
+<p>Klara Ingersoll paints, carves and cuts paper, then turns what she makes into things to live with. Working as Kept Studio, she is drawn to the small rituals that keep time: a full moon, a letter in the post, a bowl of fruit on the table. Her 2027 Barn Stars calendar gives every month a barn star ringed by the moon and the zodiac, and her willows, swans, alliums and cut-paper fruit bowl carry the studio's motto: the art of the everyday. Alongside her own collections, she works as a graphic designer on logos, websites, signage, invitations, posters, menus and book covers.</p>
+<p>Through Unreal Estate, Klara has been developing a set of practices for letting go and for finding creative inspiration in the things we keep. The work began when she helped pack up her childhood home as her family moved overseas and found that every drawer held a story. Those practices became a course, and now a journal and a deck of cards that help people work through them at home: telling the stories their things hold, so they can carry the people they love and let go of what they no longer need. She also helps people sort through and organize their own spaces, one box and one story at a time.</p>
+</div>
+</div></section>
+
+<style>
+#contact{padding:56px 0}
+#contact .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+#contact h2{font-size:30px;margin-bottom:8px}
+#contact p{margin:0 0 6px;color:var(--soft)}
+#contact a{color:var(--ink)}
+</style>
+<section id="contact"><div class="wrap">
+<div><h2>news</h2><p>For new collections and studio sales, email to join the list:</p><p><a href="mailto:klara.ingersoll@gmail.com?subject=Add%20me%20to%20the%20Kept%20Studio%20list">klara.ingersoll@gmail.com</a></p></div>
+<div><h2>contact</h2><p>Design projects, commissions, Unreal Estate sessions and wholesale. No preparation needed and no obligation.</p><p><a href="https://calendly.com/klara-ingersoll">Pick a time on Calendly →</a></p><p><a href="mailto:klara.ingersoll@gmail.com">klara.ingersoll@gmail.com</a></p></div>
+<div><h2>stockists</h2><p>Shops interested in carrying Kept Studio can order from this page or ask for a line sheet.</p></div>
+</div></section>
+
+<footer><div class="wrap">
+<span>Kept Studio · Klara Ingersoll · Art, design and home goods</span>
+<span>klara.ingersoll@gmail.com</span>
+</div></footer>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(10,20,20,.45);z-index:40;display:none}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.2)}
+.drawer.on{transform:none}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dhead h2{font-size:26px}
+.x{width:44px;height:44px;border:0;background:none;font-size:26px}
+.dbody{overflow:auto;padding:16px 20px;flex:1}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line img{width:64px;height:64px;object-fit:cover;border-radius:4px}
+.line small{display:block;color:var(--soft);font-size:13px}
+.line button{border:0;background:none;color:var(--brick);font-size:13px;min-height:32px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--apple)}
+.sum{display:flex;justify-content:space-between;font-size:18px;margin-top:14px}
+form{display:grid;gap:10px;margin-top:18px}
+label{font-size:14px;display:grid;gap:4px}
+input[type=text],input[type=email],textarea{min-height:44px;border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--card);font-size:16px}
+.send{min-height:48px;border-radius:999px;border:0;background:var(--teal);color:var(--bg);font-weight:600}
+.send:disabled{opacity:.5;cursor:not-allowed}
+.out{display:none;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.out pre{white-space:pre-wrap;font:13px/1.5 Jost,sans-serif;margin:0 0 10px;max-height:220px;overflow:auto}
+.out .row{display:flex;gap:10px;flex-wrap:wrap}
+.out a,.out button{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--teal);background:none;color:var(--ink);text-decoration:none}
+dialog{border:0;border-radius:10px;padding:0;max-width:min(860px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,20,.5)}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dlg img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f7f6f3}
+.dlg div{padding:22px;display:flex;flex-direction:column;gap:10px}
+.dlg h3{font-size:28px}
+.dlg ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}
+@media(max-width:700px){.dlg{grid-template-columns:1fr}}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your order">
+<div class="dhead"><h2>your order</h2><button class="x" id="closeCart" aria-label="Close">×</button></div>
+<div class="dbody">
+<div class="mode" role="group" aria-label="How are you buying?" style="margin-bottom:14px"><button type="button" data-mode="retail">For myself</button><button type="button" data-mode="wholesale">For my shop (wholesale)</button></div>
+<div id="lines"></div>
+<div id="minmsg" class="note"></div>
+<div class="bar"><i id="minbar" style="width:0%"></i></div>
+<div class="sum"><span id="subLabel">Wholesale subtotal</span><b id="subtotal">$0</b></div>
+<div class="sum" id="retailRow" style="font-size:15px;color:var(--soft)"><span>Retail value</span><span id="retail">$0</span></div>
+<form id="orderForm">
+<label id="shopLabel">Shop name<input type="text" id="shopname" required></label>
+<label>Your name<input type="text" id="who" required></label>
+<label>Email<input type="email" id="email" required></label>
+<label>Shipping address<textarea id="addr" rows="2" required></textarea></label>
+<label>Notes for Klara<textarea id="notes" rows="2"></textarea></label>
+<button class="send" id="send" type="submit" disabled>Prepare order request</button>
+</form>
+<div class="out" id="out">
+<pre id="summary"></pre>
+<div class="row"><a id="mail" href="#">Open in email</a><button type="button" id="copy">Copy order</button></div>
+<p class="note">Send it to klara.ingersoll@gmail.com. Klara confirms each order by email before anything is charged.</p>
+</div>
+</div>
+</aside>
+
+<dialog id="detail"></dialog>
 
 <script>
-(function () {
-  var home = document.getElementById('home');
-  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
-  var order = ['social', 'newsletters', 'photo', 'print', 'identity', 'story', 'strategy'];
-  var names = { social: 'Social media', newsletters: 'Newsletters & interviews', photo: 'Photo & editorial', print: 'Print & merch', identity: 'Brand identity', story: 'Story & copywriting', strategy: 'Strategy & workshops' };
+{
+const P=[{"id": "calendar-2027", "n": "2027 Barn Stars wall calendar", "c": "Barn Stars", "t": "Calendars", "w": 22.5, "r": 45, "m": 3, "img": "p/calendar-2027", "d": "The Barn Stars full moon calendar: a hand-drawn barn star for every month, with full moons, zodiac changes, solstices and what is in season.", "s": ["13 pages, 8.5 × 11 in", "Heavy matte paper, wire bound with hanger", "Designed by Klara Ingersoll"]}, {"id": "deck-unreal-estate", "n": "Unreal Estate card deck", "c": "Unreal Estate", "t": "Card decks", "w": 16, "r": 32, "m": 6, "img": "p/deck-unreal-estate", "d": "Practices for Letting Go: 60 cards for going through a box of belongings one object and one story at a time, drawn from the Unreal Estate book and course. Six suits (The Map, The Interview, The Object, The Altar, The Recipe, The Ornament) move from Look to Tell to Carry.", "s": ["60 cards, 3.5 × 5 in, with a 32-page guidebook", "12 kraft Told tags to tie on what you keep or give", "Preorder: ships when the first print run arrives"]}, {"id": "journal-unreal-estate", "n": "Unreal Estate journal", "c": "Unreal Estate", "t": "Journals", "w": 14, "r": 28, "m": 4, "img": "p/journal-unreal-estate", "d": "A Journal of Practices for Letting Go: six weeks of pages to map a room that exists only in memory, record an interview with someone you love, build an altar, write an object's autobiography, cook a family recipe and gather it all into an archive of home.", "s": ["Printed journal, 6 × 9 in, about 90 pages", "Lined, grid and open pages to write, draw and tape things in", "Preorder: ships when the first printing arrives"]}, {"id": "set-unreal-estate", "n": "Unreal Estate set: deck + journal", "c": "Unreal Estate", "t": "Card decks", "w": 27.5, "r": 55, "m": 2, "img": "p/set-unreal-estate", "d": "The card deck and the journal together, $5 less than buying them separately. Draw a card, then write, draw and tape things into the journal as you work through the six practices.", "s": ["Unreal Estate card deck: 60 cards with guidebook and Told tags", "Unreal Estate journal: 6 × 9 in, about 90 pages", "Save $5 compared with buying separately ($60)", "Preorder: ships when the first printings arrive"]}, {"id": "coasters-hex", "n": "Barn Stars cork coasters", "c": "Barn Stars", "t": "Kitchen & table", "w": 16, "r": 32, "m": 4, "img": "p/coasters-hex", "d": "Four barn stars printed on natural cork, a different month on each.", "s": ["Set of 4, 4 in round", "Natural cork, printed face", "Made to order, ships in 2 to 3 weeks"]}, {"id": "fruit-postcards", "n": "Fruit Bowl correspondence postcards", "c": "Fruit Bowl", "t": "Stationery", "w": 9, "r": 18, "m": 6, "img": "fruit-postcards", "d": "Postcards with ruled address and correspondence sides and the cut-paper fruit bowl in the corner.", "s": ["Set of 12 postcards", "Heavy uncoated card", "Designed by Klara Ingersoll"]}, {"id": "fruit-notes", "n": "Fruit Bowl notes pad", "c": "Fruit Bowl", "t": "Stationery", "w": 7, "r": 14, "m": 6, "img": "fruit-notes", "d": "A ruled notes pad with a dated header and a small fruit bowl at the foot of each page.", "s": ["50 tear-off sheets", "Ruled, with a date line", "Designed by Klara Ingersoll"]}, {"id": "apron-garlic", "n": "Allium apron", "c": "Allium", "t": "Kitchen & table", "w": 24, "r": 48, "m": 2, "img": "p/apron-garlic", "d": "Klara's allium print on sage green, with a front pocket and cotton ties.", "s": ["One size, 28 × 34 in", "Heavy cotton canvas, machine washable", "Adjustable neck strap, long waist ties, front pocket"]}, {"id": "towel-garlic", "n": "Allium tea towel", "c": "Allium", "t": "Kitchen & table", "w": 12, "r": 24, "m": 4, "img": "p/towel-garlic", "d": "Klara's sage allium print, edge to edge.", "s": ["18 × 28 in cotton", "Hanging loop", "Made to order, ships in 2 to 3 weeks"]}, {"id": "poster-willows", "n": "Willows art print", "c": "Willows", "t": "Art prints", "w": 24, "r": 48, "m": 2, "img": "p/poster-willows", "d": "The full willows pastel drawing.", "s": ["18 × 24 in archival giclée print", "Heavy matte fine-art paper", "Shipped flat, frame not included"]}, {"id": "tissue-garlic", "n": "Allium tissue paper", "c": "Allium", "t": "Gift wrap", "w": 7, "r": 14, "m": 6, "img": "p/tissue-garlic", "d": "Klara's allium print on sage tissue.", "s": ["10 sheets, 20 × 30 in", "Acid-free tissue, soy inks", "Folded in a paper band"]}, {"id": "wrap-barn-stars", "n": "Barn Stars wrapping paper", "c": "Barn Stars", "t": "Gift wrap", "w": 9, "r": 18, "m": 6, "img": "p/wrap-barn-stars", "d": "Barn stars scattered on white paper.", "s": ["3 sheets, 20 × 30 in", "Uncoated 70 lb gift wrap, soy inks", "Rolled in a paper band"]}];
+const types=['All products',...new Set(P.map(p=>p.t))];const cols=['All collections',...new Set(P.map(p=>p.c).filter(c=>c!=='All collections'))];
+const $=s=>document.querySelector(s);
+const money=v=>'$'+v.toFixed(2).replace(/\.00$/,'');
+let filter='All products',coll='All collections',cart={},mode='retail';
+try{mode=localStorage.getItem('ks-mode')||'retail'}catch(e){}
+try{cart=JSON.parse(localStorage.getItem('ks-cart')||'{}')}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem('ks-cart',JSON.stringify(cart))}catch(e){}};
 
-  pages.forEach(function (p) {
-    var copy = p.querySelector('.copy');
-    var i = order.indexOf(p.id);
-    if (i < 0) return;
-    var matches = Array.prototype.slice.call(document.querySelectorAll('[data-cats]')).filter(function (w) {
-      return w.getAttribute('data-cats').split(' ').indexOf(p.id) > -1;
-    });
-    if (matches.length) {
-      var h = document.createElement('h3'); h.textContent = 'Related work'; copy.appendChild(h);
-      var list = document.createElement('ul'); list.className = 'related';
-      matches.forEach(function (w) {
-        var img = w.querySelector('img');
-        var title = w.querySelector('h3, figcaption b');
-        var kind = w.querySelector('.kind');
-        var sub = kind ? kind.textContent : (w.querySelector('figcaption') ? w.querySelector('figcaption').textContent.replace(title.textContent, '') : '');
-        var li = document.createElement('li');
-        var a = document.createElement('a'); a.href = '#' + w.id;
-        if (img) { var im = document.createElement('img'); im.src = img.getAttribute('src'); im.alt = ''; im.loading = 'lazy'; a.appendChild(im); }
-        else { var ph = document.createElement('span'); ph.className = 'related-ph'; ph.textContent = title.textContent; a.appendChild(ph); }
-        var b = document.createElement('b'); b.textContent = title.textContent;
-        var sm = document.createElement('small'); sm.textContent = sub;
-        a.appendChild(b); a.appendChild(sm); li.appendChild(a); list.appendChild(li);
-      });
-      copy.appendChild(list);
-    }
-    var prev = order[(i + order.length - 1) % order.length], next = order[(i + 1) % order.length];
-    var nav = document.createElement('nav');
-    nav.className = 'next';
-    nav.setAttribute('aria-label', 'More services');
-    nav.innerHTML = '<a href="#' + prev + '">← ' + names[prev] + '</a><a href="#' + next + '">' + names[next] + ' →</a>';
-    copy.appendChild(nav);
-  });
+const STORY={"Barn Stars": "Pennsylvania Dutch barn stars, one for each full moon of the year, ringed by the moon and the zodiac.", "Houses": "A little house for every month: its color, its season, its sign.", "Allium": "Painted allium bulbs that spiral and tumble across sage green.", "Garlic Pair": "Two garlic bulbs drawn side by side, the second one a heart.", "Fruit Bowl": "A cut-paper fruit bowl, the emblem of the art of the everyday.", "Swans": "A linocut border of swans gliding through choppy water.", "Willows": "Willows bending over a river of blue pastel.", "Unreal Estate": "A card deck of practices for telling the stories held in the things we keep."};
+function chips(){$('#colstory').textContent=STORY[coll]||'';$('#chips').innerHTML=types.map(c=>`<button aria-pressed="${c===filter}" data-c="${c}">${c}</button>`).join('');$('#colls').innerHTML=cols.map(c=>`<button aria-pressed="${c===coll}" data-k="${c}">${c}</button>`).join('')}
+function grid(){
+const card=p=>`<article class="p">
+<button class="img" data-open="${p.id}" aria-label="Details for ${p.n}"><img src="img/${p.img}.jpg" alt="${p.n}" loading="lazy"></button>
+<div class="body"><h3>${p.n}</h3>
+<div class="price"><b>${money(p.r)}</b>${mode==='wholesale'?`<span>wholesale ${money(p.w)} · min ${p.m}</span>`:''}</div>
+<div class="add"><button class="addbtn" data-add="${p.id}" data-min="1">Add</button></div></div></article>`;
+$('#grid').innerHTML=P.filter(p=>(filter==='All products'||p.t===filter)&&(coll==='All collections'||p.c===coll||p.c==='All collections')).map(card).join('');
+const F=['calendar-2027','deck-unreal-estate','coasters-hex','apron-garlic'];
+if($('#favgrid'))$('#favgrid').innerHTML=F.map(id=>P.find(p=>p.id===id)).filter(Boolean).map(card).join('')}
+function render(){
+const ids=Object.keys(cart).filter(k=>cart[k]>0&&P.some(p=>p.id===k));
+const count=ids.reduce((a,k)=>a+cart[k],0);
+$('#cartCount').textContent=count;
+let sub=0,ret=0;
+const W=mode==='wholesale',u=p=>W?p.w:p.r;
+document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+$('#subLabel').textContent=W?'Wholesale subtotal':'Subtotal';$('#retailRow').style.display=W?'':'none';$('#minmsg').style.display=W?'':'none';$('#minbar').parentNode.style.display=W?'':'none';$('#shopLabel').style.display=W?'':'none';$('#shopname').required=W;
+$('#lines').innerHTML=ids.length?ids.map(k=>{const p=P.find(x=>x.id===k);sub+=u(p)*cart[k];ret+=p.r*cart[k];return `<div class="line"><img src="img/${p.img}.jpg" alt=""><div>${p.n}<small>${cart[k]} × ${money(u(p))}</small></div><div><b>${money(u(p)*cart[k])}</b><br><button data-rm="${k}">Remove</button></div></div>`}).join(''):'<p class="note">Your order is empty. Add products from the line.</p>';
+$('#subtotal').textContent=money(sub);$('#retail').textContent=money(ret);
+const left=150-sub;
+$('#minbar').style.width=Math.min(100,sub/150*100)+'%';
+$('#minmsg').textContent=left>0?`Add ${money(left)} more to reach the $150 opening minimum.`:'Opening minimum reached.';
+$('#send').disabled=W?left>0:!ids.length;
+return {ids,sub,ret};
+}
+function open(on){$('#drawer').classList.toggle('on',on);$('#scrim').classList.toggle('on',on)}
+function detail(id){const p=P.find(x=>x.id===id);const d=$('#detail');
+d.innerHTML=`<div class="dlg"><img src="img/${p.img}.jpg" alt="${p.n}"><div><span class="note">${p.c}</span><h3>${p.n}</h3><p>${p.d}</p><ul>${p.s.map(x=>`<li>${x}</li>`).join('')}</ul>${mode==='wholesale'?`<div class="price"><b>${money(p.w)} wholesale</b><span>${money(p.r)} retail · minimum ${p.m}</span></div>`:`<div class="price"><b>${money(p.r)}</b></div>`}<div class="add"><button class="addbtn" data-add="${p.id}" data-min="1">${mode==='wholesale'?`Add ${p.m} to order`:'Add to order'}</button><button class="x" data-close aria-label="Close">×</button></div></div></div>`;
+d.showModal()}
 
-  function show() {
-    var id = location.hash.replace('#', '');
-    var el = id ? document.getElementById(id) : null;
-    var target = el ? el.closest('.page') : null;
-    home.hidden = !!target;
-    pages.forEach(function (p) { p.hidden = p !== target; });
-    if (target && el !== target) {
-      el.scrollIntoView();
-    } else if (target) {
-      window.scrollTo(0, 0);
-      var h = target.querySelector('h2'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
-    } else if (id) {
-      var el = document.getElementById(id);
-      if (el) el.scrollIntoView();
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }
-  window.addEventListener('hashchange', show);
-  show();
-
-
-
-  var btn = document.getElementById('copy-email');
-  btn.addEventListener('click', function () {
-    var node = document.getElementById('email-addr');
-    function selectIt() {
-      var r = document.createRange(); r.selectNodeContents(node);
-      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      btn.textContent = 'Selected: press Cmd+C';
-    }
-    try { navigator.clipboard.writeText(node.textContent).then(function () { btn.textContent = 'Copied'; }, selectIt); }
-    catch (e) { selectIt(); }
-  });
-})();
+document.addEventListener('click',e=>{
+const t=e.target.closest('button,a');if(!t)return;
+if(t.dataset.c){filter=t.dataset.c;chips();grid();if(t.dataset.go!==undefined)document.getElementById('shop').scrollIntoView({behavior:'smooth'})}
+if(t.dataset.k){coll=t.dataset.k;chips();grid()}
+if(t.dataset.open)detail(t.dataset.open);
+if(t.dataset.close!==undefined)$('#detail').close();
+if(t.dataset.inc||t.dataset.dec){const id=t.dataset.inc||t.dataset.dec,p=P.find(x=>x.id===id),i=$('#q-'+id);let v=parseInt(i.value)||p.m;v+=t.dataset.inc?p.m:-p.m;i.value=Math.max(p.m,v)}
+if(t.dataset.add){const id=t.dataset.add,p=P.find(x=>x.id===id),i=$('#q-'+id);let v=t.dataset.min?(mode==='wholesale'?p.m:1):Math.max(p.m,parseInt(i&&i.value)||p.m);cart[id]=(cart[id]||0)+v;save();render();if($('#detail').open)$('#detail').close();open(true)}
+if(t.dataset.rm){delete cart[t.dataset.rm];save();render()}
+if(t.dataset.mode){mode=t.dataset.mode;try{localStorage.setItem('ks-mode',mode)}catch(e){}if(mode==='wholesale')for(const k in cart){const p=P.find(x=>x.id===k);if(p&&cart[k]<p.m)cart[k]=p.m}save();grid();render()}
+});
+$('#openCart').addEventListener('click',()=>open(true));
+$('#closeCart').addEventListener('click',()=>open(false));
+$('#scrim').addEventListener('click',()=>open(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+$('#orderForm').addEventListener('submit',e=>{
+e.preventDefault();const {ids,sub,ret}=render();const W=mode==='wholesale';if(W&&sub<150)return;if(!ids.length)return;
+const v=k=>$('#'+k).value.trim();
+const txt=(W?`Wholesale order request for Kept Studio\n\nShop: ${v('shopname')}\n`:`Order request for Kept Studio\n\n`)+`Contact: ${v('who')} (${v('email')})\nShip to: ${v('addr')}\n\n`+ids.map(k=>{const p=P.find(x=>x.id===k);return `${cart[k]} × ${p.n} @ ${money(W?p.w:p.r)} = ${money((W?p.w:p.r)*cart[k])}`}).join('\n')+(W?`\n\nWholesale subtotal: ${money(sub)}\nRetail value: ${money(ret)}\n`:`\n\nSubtotal: ${money(sub)} plus shipping\n`)+(v('notes')?`\nNotes: ${v('notes')}\n`:'');
+$('#summary').textContent=txt;
+$('#mail').href='mailto:klara.ingersoll@gmail.com?subject='+encodeURIComponent(W?'Wholesale order: '+v('shopname'):'Order: '+v('who'))+'&body='+encodeURIComponent(txt);
+$('#out').style.display='block';
+});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#summary').textContent);$('#copy').textContent='Copied'}catch(e){$('#copy').textContent='Select the text above to copy'}});
+chips();grid();render();
+}
 </script>
-
-</body></html>
+</body>
+</html>
